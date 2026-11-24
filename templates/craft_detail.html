@@ -1,47 +1,75 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Craft Detail - Indigenous Crafts</title>
-</head>
+{% extends "base.html" %}
 
-<body>
+{% block title %}
+{{ craft.name }} - Indigenous Crafts
+{% endblock %}
 
-    <h1>{{ craft.name }}</h1>
+{% block content %}
 
-    <p>
-        <strong>Craft Type:</strong>
-        {{ craft.craft_type }}
-    </p>
+<div class="row">
 
-    <p>
-        <strong>Location:</strong>
-        {{ craft.location }}
-    </p>
+    <div class="col-lg-8">
 
-    <p>
-        <strong>Material:</strong>
-        {{ craft.material }}
-    </p>
+        <h1 class="page-title">
+            {{ craft.name }}
+        </h1>
 
-    <p>
-        <strong>Pattern:</strong>
-        {{ craft.pattern }}
-    </p>
+        <div class="card shadow-sm mb-4">
 
-    <h3>Description</h3>
-    <p>{{ craft.description }}</p>
+            <div class="card-body">
 
-    <h3>Production Method</h3>
-    <p>{{ craft.production_method }}</p>
+                <p>
+                    <strong>Craft Type:</strong>
+                    {{ craft.craft_type }}
+                </p>
 
-    <h3>Story / Background</h3>
-    <p>{{ craft.story }}</p>
+                <p>
+                    <strong>Location:</strong>
+                    {{ craft.location }}
+                </p>
 
-    <h3>Cultural Information</h3>
-    <p>{{ craft.cultural_information }}</p>
+                <p>
+                    <strong>Material:</strong>
+                    {{ craft.material }}
+                </p>
 
-    <a href="/crafts">Back to Crafts</a>
+                <p>
+                    <strong>Pattern:</strong>
+                    {{ craft.pattern }}
+                </p>
 
-</body>
-</html>
+            </div>
+
+        </div>
+
+        <div class="detail-section">
+            <h3>Description</h3>
+            <p>{{ craft.description or "No description available." }}</p>
+        </div>
+
+        <div class="detail-section">
+            <h3>Production Method</h3>
+            <p>{{ craft.production_method or "Not specified." }}</p>
+        </div>
+
+        <div class="detail-section">
+            <h3>Story / Background</h3>
+            <p>{{ craft.story or "No story available." }}</p>
+        </div>
+
+        <div class="detail-section">
+            <h3>Cultural Information</h3>
+            <p>{{ craft.cultural_information or "Not specified." }}</p>
+        </div>
+
+        <a
+            href="/crafts"
+            class="btn btn-outline-dark">
+            Back to Crafts
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

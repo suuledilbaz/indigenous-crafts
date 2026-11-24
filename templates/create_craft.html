@@ -1,99 +1,145 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Create Craft - Indigenous Crafts</title>
-</head>
+{% extends "base.html" %}
 
-<body>
+{% block title %}
+Create Craft - Indigenous Crafts
+{% endblock %}
 
-    <h1>Create Craft</h1>
+{% block content %}
+
+<div class="form-container">
+
+    <h1 class="page-title">Create Craft</h1>
 
     <form method="POST">
 
-        <label for="name">Craft Name:</label>
-        <input
-            type="text"
-            id="name"
-            name="name"
-            required
-        >
+        <div class="mb-3">
+            <label for="name" class="form-label">
+                Craft Name
+            </label>
 
-        <br><br>
+            <input
+                type="text"
+                id="name"
+                name="name"
+                class="form-control"
+                required
+            >
+        </div>
 
-        <label for="craft_type">Craft Type:</label>
-        <input
-            type="text"
-            id="craft_type"
-            name="craft_type"
-            required
-        >
+        <div class="mb-3">
+            <label for="craft_type" class="form-label">
+                Craft Type
+            </label>
 
-        <br><br>
+            <input
+                type="text"
+                id="craft_type"
+                name="craft_type"
+                class="form-control"
+                required
+            >
+        </div>
 
-        <label for="location">Location:</label>
-        <input
-            type="text"
-            id="location"
-            name="location"
-            required
-        >
+        <div class="mb-3">
+            <label for="location" class="form-label">
+                Location
+            </label>
 
-        <br><br>
+            <input
+                type="text"
+                id="location"
+                name="location"
+                class="form-control"
+                required
+            >
+        </div>
 
-        <label for="description">Description:</label>
-        <textarea
-            id="description"
-            name="description"
-        ></textarea>
+        <div class="mb-3">
+            <label for="description" class="form-label">
+                Description
+            </label>
 
-        <br><br>
+            <textarea
+                id="description"
+                name="description"
+                class="form-control"
+                rows="3">
+            </textarea>
+        </div>
 
-        <label for="material">Material:</label>
-        <input
-            type="text"
-            id="material"
-            name="material"
-        >
+        <div class="mb-3">
+            <label for="material" class="form-label">
+                Material
+            </label>
 
-        <br><br>
+            <input
+                type="text"
+                id="material"
+                name="material"
+                class="form-control"
+            >
+        </div>
 
-        <label for="production_method">Production Method:</label>
-        <textarea
-            id="production_method"
-            name="production_method"
-        ></textarea>
+        <div class="mb-3">
+            <label for="production_method" class="form-label">
+                Production Method
+            </label>
 
-        <br><br>
+            <textarea
+                id="production_method"
+                name="production_method"
+                class="form-control"
+                rows="2">
+            </textarea>
+        </div>
 
-        <label for="story">Story / Background:</label>
-        <textarea
-            id="story"
-            name="story"
-        ></textarea>
+        <div class="mb-3">
+            <label for="story" class="form-label">
+                Story / Background
+            </label>
 
-        <br><br>
+            <textarea
+                id="story"
+                name="story"
+                class="form-control"
+                rows="3">
+            </textarea>
+        </div>
 
-        <label for="cultural_information">Cultural Information:</label>
-        <textarea
-            id="cultural_information"
-            name="cultural_information"
-        ></textarea>
+        <div class="mb-3">
+            <label for="cultural_information" class="form-label">
+                Cultural Information
+            </label>
 
-        <br><br>
+            <textarea
+                id="cultural_information"
+                name="cultural_information"
+                class="form-control"
+                rows="3">
+            </textarea>
+        </div>
 
-        <label for="pattern">Pattern:</label>
-        <input
-            type="text"
-            id="pattern"
-            name="pattern"
-        >
+        <div class="mb-3">
+            <label for="pattern" class="form-label">
+                Pattern
+            </label>
 
-        <br><br>
+            <input
+                type="text"
+                id="pattern"
+                name="pattern"
+                class="form-control"
+            >
+        </div>
 
-        <button type="submit">Create Craft</button>
+        <button
+            type="submit"
+            class="btn btn-dark">
+            Create Craft
+        </button>
 
     </form>
 
-</body>
-</html>
+</div>
+
+{% endblock %}

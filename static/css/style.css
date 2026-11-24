@@ -1,0 +1,24 @@
+body {
+    background-color: #f7f5f0;
+}
+
+.navbar-brand {
+    font-weight: 600;
+}
+
+.page-title {
+    margin-bottom: 30px;
+}
+
+.craft-card {
+    height: 100%;
+}
+
+.form-container {
+    max-width: 700px;
+    margin: auto;
+}
+
+.detail-section {
+    margin-bottom: 30px;
+}

@@ -1,44 +1,87 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Crafts</title>
-</head>
-<body>
+{% extends "base.html" %}
 
-    <h1>Crafts</h1>
-    <form method="GET" action="/crafts">
-    <input
-        type="text"
-        name="q"
-        placeholder="Search crafts..."
-    >
-    <button type="submit">Search</button>
+{% block title %}
+Crafts - Indigenous Crafts
+{% endblock %}
+
+{% block content %}
+
+<h1 class="page-title">Explore Crafts</h1>
+
+<form method="GET" action="/crafts" class="row g-2 mb-4">
+
+    <div class="col-md-9">
+        <input
+            type="text"
+            name="q"
+            class="form-control"
+            placeholder="Search crafts..."
+        >
+    </div>
+
+    <div class="col-md-3">
+        <button
+            type="submit"
+            class="btn btn-dark w-100">
+            Search
+        </button>
+    </div>
+
 </form>
 
-<br>
+{% if crafts %}
 
-    <p>Total crafts: {{ crafts|length }}</p>
-
-   {% if crafts %}
+<div class="row g-4">
 
     {% for craft in crafts %}
-        <div>
-            <h2>{{ craft.name }}</h2>
-            <p>Type: {{ craft.craft_type }}</p>
-            <p>Location: {{ craft.location }}</p>
-            <p>Material: {{ craft.material }}</p>
 
-            <a href="/craft_detail/{{ craft.id }}">View Details</a>
-            <hr>
+    <div class="col-md-4">
+
+        <div class="card craft-card shadow-sm">
+
+            <div class="card-body">
+
+                <h5 class="card-title">
+                    {{ craft.name }}
+                </h5>
+
+                <p class="card-text">
+                    <strong>Type:</strong>
+                    {{ craft.craft_type }}
+                </p>
+
+                <p class="card-text">
+                    <strong>Location:</strong>
+                    {{ craft.location }}
+                </p>
+
+                <p class="card-text">
+                    <strong>Material:</strong>
+                    {{ craft.material }}
+                </p>
+
+                <a
+                    href="/craft_detail/{{ craft.id }}"
+                    class="btn btn-outline-dark">
+                    View Details
+                </a>
+
+            </div>
+
         </div>
+
+    </div>
+
     {% endfor %}
+
+</div>
 
 {% else %}
 
-    <p>No crafts found.</p>
+<div class="alert alert-secondary">
+    No crafts found.
+</div>
 
 {% endif %}
 
-</body>
-</html>
+{% endblock %}
