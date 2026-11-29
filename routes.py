@@ -117,3 +117,10 @@ def craft_detail(craft_id):
         craft=craft
     )
 
+@bp.route("/admin/seed-demo")
+def seed_demo():
+    from seed import seed_database
+
+    seed_database()
+
+    return "Demo data seeded successfully."
