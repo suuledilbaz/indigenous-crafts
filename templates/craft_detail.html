@@ -23,7 +23,24 @@
                 {% endif %}
             </p>
         </div>
+        {% if craft.images %}
 
+        <div class="mb-4">
+
+        <img
+            src="{{ craft.images[0].image_path }}"
+            alt="{{ craft.name }}"
+            class="img-fluid rounded shadow-sm"
+            style="
+                width: 100%;
+                max-height: 520px;
+                object-fit: cover;
+        "
+    >
+
+</div>
+
+{% endif %}
 
         <!-- DESCRIPTION -->
         {% if craft.description %}

@@ -238,10 +238,3 @@ def craft_detail(craft_id):
         craft=craft
     )
 
-@bp.route("/admin/seed-images")
-def seed_images_route():
-    from seed_images import seed_images
-
-    seed_images()
-
-    return "Craft images seeded successfully."
