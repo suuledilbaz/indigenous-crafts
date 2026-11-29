@@ -37,7 +37,23 @@ Crafts - Indigenous Crafts
 
     <div class="col-md-4">
 
-        <div class="card craft-card shadow-sm">
+        <div class="card craft-card shadow-sm h-100">
+
+            {% if craft.images %}
+            <img
+                src="{{ craft.images[0].image_path }}"
+                class="card-img-top"
+                alt="{{ craft.name }}"
+                style="height: 220px; object-fit: cover;"
+            >
+            {% else %}
+            <div
+                class="d-flex align-items-center justify-content-center bg-light text-muted"
+                style="height: 220px;"
+            >
+                No image available
+            </div>
+            {% endif %}
 
             <div class="card-body">
 
@@ -55,13 +71,22 @@ Crafts - Indigenous Crafts
                     {{ craft.location }}
                 </p>
 
+                {% if craft.culture %}
+                <p class="card-text">
+                    <strong>Culture:</strong>
+                    {{ craft.culture }}
+                </p>
+                {% endif %}
+
+                {% if craft.material %}
                 <p class="card-text">
                     <strong>Material:</strong>
                     {{ craft.material }}
                 </p>
+                {% endif %}
 
                 <a
-                    href="/craft_detail/{{ craft.id }}"
+                    href="{{ url_for('main.craft_detail', craft_id=craft.id) }}"
                     class="btn btn-outline-dark">
                     View Details
                 </a>

@@ -13,13 +13,9 @@ Create Craft - Indigenous Crafts
     <form method="POST">
 
         <div class="mb-3">
-            <label for="name" class="form-label">
-                Craft Name
-            </label>
-
+            <label class="form-label">Craft Name</label>
             <input
                 type="text"
-                id="name"
                 name="name"
                 class="form-control"
                 required
@@ -27,13 +23,9 @@ Create Craft - Indigenous Crafts
         </div>
 
         <div class="mb-3">
-            <label for="craft_type" class="form-label">
-                Craft Type
-            </label>
-
+            <label class="form-label">Craft Type</label>
             <input
                 type="text"
-                id="craft_type"
                 name="craft_type"
                 class="form-control"
                 required
@@ -41,26 +33,65 @@ Create Craft - Indigenous Crafts
         </div>
 
         <div class="mb-3">
-            <label for="location" class="form-label">
-                Location
-            </label>
-
+            <label class="form-label">Culture / Community</label>
             <input
                 type="text"
-                id="location"
-                name="location"
+                name="culture"
                 class="form-control"
-                required
+                placeholder="e.g. Māori, Diné, Ainu"
             >
         </div>
 
         <div class="mb-3">
-            <label for="description" class="form-label">
-                Description
-            </label>
+            <label class="form-label">Location</label>
+            <input
+                type="text"
+                name="location"
+                class="form-control"
+                placeholder="e.g. Oaxaca, Mexico"
+                required
+            >
+        </div>
 
+        <div class="row">
+
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Latitude</label>
+                <input
+                    type="number"
+                    step="any"
+                    name="latitude"
+                    class="form-control"
+                    placeholder="e.g. 17.0297"
+                >
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Longitude</label>
+                <input
+                    type="number"
+                    step="any"
+                    name="longitude"
+                    class="form-control"
+                    placeholder="e.g. -96.5190"
+                >
+            </div>
+
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Image URL</label>
+            <input
+                type="url"
+                name="image_url"
+                class="form-control"
+                placeholder="https://..."
+            >
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Description</label>
             <textarea
-                id="description"
                 name="description"
                 class="form-control"
                 rows="3">
@@ -68,25 +99,17 @@ Create Craft - Indigenous Crafts
         </div>
 
         <div class="mb-3">
-            <label for="material" class="form-label">
-                Material
-            </label>
-
+            <label class="form-label">Material</label>
             <input
                 type="text"
-                id="material"
                 name="material"
                 class="form-control"
             >
         </div>
 
         <div class="mb-3">
-            <label for="production_method" class="form-label">
-                Production Method
-            </label>
-
+            <label class="form-label">Production Method</label>
             <textarea
-                id="production_method"
                 name="production_method"
                 class="form-control"
                 rows="2">
@@ -94,12 +117,17 @@ Create Craft - Indigenous Crafts
         </div>
 
         <div class="mb-3">
-            <label for="story" class="form-label">
-                Story / Background
-            </label>
+            <label class="form-label">Pattern</label>
+            <input
+                type="text"
+                name="pattern"
+                class="form-control"
+            >
+        </div>
 
+        <div class="mb-3">
+            <label class="form-label">Story / Background</label>
             <textarea
-                id="story"
                 name="story"
                 class="form-control"
                 rows="3">
@@ -107,12 +135,8 @@ Create Craft - Indigenous Crafts
         </div>
 
         <div class="mb-3">
-            <label for="cultural_information" class="form-label">
-                Cultural Information
-            </label>
-
+            <label class="form-label">Cultural Information</label>
             <textarea
-                id="cultural_information"
                 name="cultural_information"
                 class="form-control"
                 rows="3">
@@ -120,16 +144,92 @@ Create Craft - Indigenous Crafts
         </div>
 
         <div class="mb-3">
-            <label for="pattern" class="form-label">
-                Pattern
-            </label>
+            <label class="form-label">Distinguished Features</label>
+            <textarea
+                name="distinguished_features"
+                class="form-control"
+                rows="3">
+            </textarea>
+        </div>
 
+        <hr class="my-4">
+
+        <h4>Craft Component / Part</h4>
+
+        <p class="text-muted">
+            Add a component when the craft contains distinct parts.
+        </p>
+
+        <div class="mb-3">
+            <label class="form-label">Part Name</label>
             <input
                 type="text"
-                id="pattern"
-                name="pattern"
+                name="part_name"
                 class="form-control"
+                placeholder="e.g. Handle, Basket Body, Lid"
             >
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Part Description</label>
+            <textarea
+                name="part_description"
+                class="form-control"
+                rows="2">
+            </textarea>
+        </div>
+
+        <div class="row">
+
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Part Material</label>
+                <input
+                    type="text"
+                    name="part_material"
+                    class="form-control"
+                >
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Technique</label>
+                <input
+                    type="text"
+                    name="part_technique"
+                    class="form-control"
+                >
+            </div>
+
+        </div>
+
+        <div class="row">
+
+            <div class="col-md-4 mb-3">
+                <label class="form-label">Tool</label>
+                <input
+                    type="text"
+                    name="part_tool"
+                    class="form-control"
+                >
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <label class="form-label">Color</label>
+                <input
+                    type="text"
+                    name="part_color"
+                    class="form-control"
+                >
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <label class="form-label">Part Pattern</label>
+                <input
+                    type="text"
+                    name="part_pattern"
+                    class="form-control"
+                >
+            </div>
+
         </div>
 
         <button

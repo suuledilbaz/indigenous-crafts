@@ -1,5 +1,5 @@
-from flask import Blueprint, render_template, request
-from storage.models import db, User, Craft
+from flask import Blueprint, render_template, request, redirect, url_for
+from storage.models import db, User, Craft, CraftImage, CraftPart
 
 
 
@@ -59,15 +59,24 @@ def login():
 @bp.route("/create_craft", methods=["GET", "POST"])
 def create_craft():
     if request.method == "POST":
+
         name = request.form["name"]
         craft_type = request.form["craft_type"]
         location = request.form["location"]
-        description = request.form["description"]
-        material = request.form["material"]
-        production_method = request.form["production_method"]
-        story = request.form["story"]
-        cultural_information = request.form["cultural_information"]
-        pattern = request.form["pattern"]
+
+        culture = request.form.get("culture")
+        description = request.form.get("description")
+        material = request.form.get("material")
+        production_method = request.form.get("production_method")
+        pattern = request.form.get("pattern")
+        story = request.form.get("story")
+        cultural_information = request.form.get("cultural_information")
+        distinguished_features = request.form.get("distinguished_features")
+
+        latitude = request.form.get("latitude")
+        longitude = request.form.get("longitude")
+
+        image_url = request.form.get("image_url")
 
         user = User.query.first()
 
@@ -78,42 +87,57 @@ def create_craft():
             name=name,
             craft_type=craft_type,
             location=location,
+            culture=culture,
             description=description,
             material=material,
             production_method=production_method,
+            pattern=pattern,
             story=story,
             cultural_information=cultural_information,
-            pattern=pattern,
+            distinguished_features=distinguished_features,
+            latitude=float(latitude) if latitude else None,
+            longitude=float(longitude) if longitude else None,
             user_id=user.id
         )
 
         db.session.add(new_craft)
+        db.session.flush()
+
+        # Image
+        if image_url:
+            craft_image = CraftImage(
+                image_path=image_url,
+                craft_id=new_craft.id
+            )
+
+            db.session.add(craft_image)
+
+        # Optional Craft Part
+        part_name = request.form.get("part_name")
+
+        if part_name:
+
+            craft_part = CraftPart(
+                name=part_name,
+                description=request.form.get("part_description"),
+                material=request.form.get("part_material"),
+                technique=request.form.get("part_technique"),
+                tool=request.form.get("part_tool"),
+                color=request.form.get("part_color"),
+                pattern=request.form.get("part_pattern"),
+                craft_id=new_craft.id
+            )
+
+            db.session.add(craft_part)
+
         db.session.commit()
 
-        return "Craft created successfully!"
+        return redirect(
+            url_for(
+                "main.craft_detail",
+                craft_id=new_craft.id
+            )
+        )
 
     return render_template("create_craft.html")
-
-@bp.route("/crafts")
-def crafts():
-    search_query = request.args.get("q", "").strip()
-
-    if search_query:
-        all_crafts = Craft.query.filter(Craft.name.ilike(f"%{search_query}%")).all()
-    else:
-        all_crafts = Craft.query.all()
-
-    return render_template("crafts.html", crafts=all_crafts)
-
-@bp.route("/craft_detail/<int:craft_id>")
-def craft_detail(craft_id):
-    craft = db.session.get(Craft, craft_id)
-
-    if craft is None:
-        return "Craft not found.", 404
-
-    return render_template(
-        "craft_detail.html",
-        craft=craft
-    )
 
