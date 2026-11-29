@@ -52,6 +52,44 @@ Create Craft - Indigenous Crafts
                 required
             >
         </div>
+        <div class="mb-4">
+    <label class="form-label">Select Location on Map</label>
+
+    <div
+        id="location-map"
+        style="height: 350px; border-radius: 12px;">
+    </div>
+
+    <small class="text-muted">
+        Click on the map to select the craft location.
+    </small>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label class="form-label">Latitude</label>
+        <input
+            type="number"
+            step="any"
+            id="latitude"
+            name="latitude"
+            class="form-control"
+            readonly
+        >
+    </div>
+
+    <div class="col-md-6 mb-3">
+        <label class="form-label">Longitude</label>
+        <input
+            type="number"
+            step="any"
+            id="longitude"
+            name="longitude"
+            class="form-control"
+            readonly
+        >
+    </div>
+</div>
 
         <div class="row">
 
@@ -241,5 +279,46 @@ Create Craft - Indigenous Crafts
     </form>
 
 </div>
+<link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+/>
+
+<script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+</script>
+
+<script>
+    const map = L.map("location-map").setView([20, 0], 2);
+
+    L.tileLayer(
+        "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+        {
+            attribution: "&copy; OpenStreetMap contributors"
+        }
+    ).addTo(map);
+
+    let marker = null;
+
+    map.on("click", function(event) {
+
+        const latitude = event.latlng.lat;
+        const longitude = event.latlng.lng;
+
+        document.getElementById("latitude").value =
+            latitude.toFixed(6);
+
+        document.getElementById("longitude").value =
+            longitude.toFixed(6);
+
+        if (marker) {
+            map.removeLayer(marker);
+        }
+
+        marker = L.marker(
+            [latitude, longitude]
+        ).addTo(map);
+    });
+</script>
 
 {% endblock %}
