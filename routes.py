@@ -8,7 +8,8 @@ bp = Blueprint('main', __name__)
 
 @bp.route("/")
 def home():
-    return "RUNNING YAY"
+    crafts = Craft.query.limit(6).all()
+    return render_template("home.html", crafts=crafts)
 
 @bp.route("/register", methods=["GET", "POST"])
 def register():

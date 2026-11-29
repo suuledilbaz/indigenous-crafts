@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}Indigenous Crafts{% endblock %}
+
+{% block content %}
+
+<div class="text-center py-5">
+    <h1 class="display-4 fw-bold">Discover Indigenous Crafts</h1>
+
+    <p class="lead text-muted mt-3">
+        Explore traditional crafts, cultural stories, materials,
+        techniques and craftsmanship from communities around the world.
+    </p>
+
+    <div class="mt-4">
+        <a href="{{ url_for('main.crafts') }}" class="btn btn-dark btn-lg me-2">
+            Browse Crafts
+        </a>
+
+        <a href="{{ url_for('main.create_craft') }}"
+           class="btn btn-outline-dark btn-lg">
+            Add a Craft
+        </a>
+    </div>
+</div>
+
+<hr class="my-5">
+
+<div class="mb-4">
+    <h2>Featured Crafts</h2>
+    <p class="text-muted">
+        Explore some of the crafts contributed to the platform.
+    </p>
+</div>
+
+<div class="row g-4">
+
+    {% for craft in crafts %}
+
+    <div class="col-md-4">
+        <div class="card craft-card shadow-sm h-100">
+
+            <div class="card-body">
+                <h5 class="card-title">{{ craft.name }}</h5>
+
+                <p class="card-text">
+                    <strong>Type:</strong> {{ craft.craft_type }}
+                </p>
+
+                <p class="card-text">
+                    <strong>Location:</strong> {{ craft.location }}
+                </p>
+
+                {% if craft.culture %}
+                <p class="card-text">
+                    <strong>Culture:</strong> {{ craft.culture }}
+                </p>
+                {% endif %}
+            </div>
+
+            <div class="card-footer bg-white border-0">
+                <a href="{{ url_for('main.craft_detail', craft_id=craft.id) }}"
+                   class="btn btn-outline-dark">
+                    View Details
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+    {% else %}
+
+    <div class="col-12">
+        <div class="alert alert-light border">
+            No crafts have been added yet.
+        </div>
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}
