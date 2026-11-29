@@ -105,8 +105,17 @@ def test_create_craft(client, app):
         }
     )
 
-    assert response.status_code == 200
-    assert b"Craft created successfully!" in response.data
+    assert response.status_code == 302
+    assert "/craft_detail/" in response.headers["Location"]
+
+    with app.app_context():
+        craft = Craft.query.filter_by(
+            name="Handmade Ceramic Mug"
+        ).first()
+
+        assert craft is not None
+        assert craft.craft_type == "Pottery"
+        assert craft.location == "Kütahya, Türkiye"
 
     with app.app_context():
         craft = Craft.query.filter_by(

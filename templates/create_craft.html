@@ -12,6 +12,8 @@ Create Craft - Indigenous Crafts
 
     <form method="POST">
 
+        <!-- BASIC INFORMATION -->
+
         <div class="mb-3">
             <label class="form-label">Craft Name</label>
             <input
@@ -42,6 +44,9 @@ Create Craft - Indigenous Crafts
             >
         </div>
 
+
+        <!-- LOCATION -->
+
         <div class="mb-3">
             <label class="form-label">Location</label>
             <input
@@ -52,233 +57,246 @@ Create Craft - Indigenous Crafts
                 required
             >
         </div>
+
         <div class="mb-4">
-    <label class="form-label">Select Location on Map</label>
 
-    <div
-        id="location-map"
-        style="height: 350px; border-radius: 12px;">
-    </div>
+            <label class="form-label">
+                Select Location on Map
+            </label>
 
-    <small class="text-muted">
-        Click on the map to select the craft location.
-    </small>
-</div>
+            <div
+                id="location-map"
+                style="height: 350px; border-radius: 12px;">
+            </div>
 
-<div class="row">
-    <div class="col-md-6 mb-3">
-        <label class="form-label">Latitude</label>
-        <input
-            type="number"
-            step="any"
-            id="latitude"
-            name="latitude"
-            class="form-control"
-            readonly
-        >
-    </div>
+            <small class="text-muted">
+                Click on the map to select the craft location.
+            </small>
 
-    <div class="col-md-6 mb-3">
-        <label class="form-label">Longitude</label>
-        <input
-            type="number"
-            step="any"
-            id="longitude"
-            name="longitude"
-            class="form-control"
-            readonly
-        >
-    </div>
-</div>
+        </div>
 
         <div class="row">
 
             <div class="col-md-6 mb-3">
-                <label class="form-label">Latitude</label>
+
+                <label class="form-label">
+                    Latitude
+                </label>
+
                 <input
                     type="number"
                     step="any"
+                    id="latitude"
                     name="latitude"
                     class="form-control"
-                    placeholder="e.g. 17.0297"
+                    readonly
                 >
+
             </div>
 
             <div class="col-md-6 mb-3">
-                <label class="form-label">Longitude</label>
+
+                <label class="form-label">
+                    Longitude
+                </label>
+
                 <input
                     type="number"
                     step="any"
+                    id="longitude"
                     name="longitude"
                     class="form-control"
-                    placeholder="e.g. -96.5190"
+                    readonly
                 >
+
             </div>
 
         </div>
 
+
+        <!-- IMAGE -->
+
         <div class="mb-3">
-            <label class="form-label">Image URL</label>
+
+            <label class="form-label">
+                Image URL
+            </label>
+
             <input
                 type="url"
                 name="image_url"
                 class="form-control"
                 placeholder="https://..."
             >
+
         </div>
 
+
+        <!-- DESCRIPTION -->
+
         <div class="mb-3">
-            <label class="form-label">Description</label>
+
+            <label class="form-label">
+                Description
+            </label>
+
             <textarea
                 name="description"
                 class="form-control"
-                rows="3">
-            </textarea>
+                rows="3"></textarea>
+
         </div>
 
+
+        <!-- MATERIAL -->
+
         <div class="mb-3">
-            <label class="form-label">Material</label>
+
+            <label class="form-label">
+                Material
+            </label>
+
             <input
                 type="text"
                 name="material"
                 class="form-control"
             >
+
         </div>
 
+
+        <!-- PRODUCTION METHOD -->
+
         <div class="mb-3">
-            <label class="form-label">Production Method</label>
+
+            <label class="form-label">
+                Production Method
+            </label>
+
             <textarea
                 name="production_method"
                 class="form-control"
-                rows="2">
-            </textarea>
+                rows="2"></textarea>
+
         </div>
 
+
+        <!-- PATTERN -->
+
         <div class="mb-3">
-            <label class="form-label">Pattern</label>
+
+            <label class="form-label">
+                Pattern
+            </label>
+
             <input
                 type="text"
                 name="pattern"
                 class="form-control"
             >
+
         </div>
 
+
+        <!-- STORY -->
+
         <div class="mb-3">
-            <label class="form-label">Story / Background</label>
+
+            <label class="form-label">
+                Story / Background
+            </label>
+
             <textarea
                 name="story"
                 class="form-control"
-                rows="3">
-            </textarea>
+                rows="3"></textarea>
+
         </div>
 
+
+        <!-- CULTURAL INFORMATION -->
+
         <div class="mb-3">
-            <label class="form-label">Cultural Information</label>
+
+            <label class="form-label">
+                Cultural Information
+            </label>
+
             <textarea
                 name="cultural_information"
                 class="form-control"
-                rows="3">
-            </textarea>
+                rows="3"></textarea>
+
         </div>
 
+
+        <!-- DISTINGUISHED FEATURES -->
+
         <div class="mb-3">
-            <label class="form-label">Distinguished Features</label>
+
+            <label class="form-label">
+                Distinguished Features
+            </label>
+
             <textarea
                 name="distinguished_features"
                 class="form-control"
-                rows="3">
-            </textarea>
+                rows="3"></textarea>
+
         </div>
+
+
+        <!-- CRAFT PARTS -->
 
         <hr class="my-4">
 
-        <h4>Craft Component / Part</h4>
+        <div
+            class="d-flex justify-content-between align-items-center mb-3">
 
-        <p class="text-muted">
-            Add a component when the craft contains distinct parts.
-        </p>
+            <div>
 
-        <div class="mb-3">
-            <label class="form-label">Part Name</label>
-            <input
-                type="text"
-                name="part_name"
-                class="form-control"
-                placeholder="e.g. Handle, Basket Body, Lid"
-            >
-        </div>
+                <h4 class="mb-1">
+                    Craft Components
+                </h4>
 
-        <div class="mb-3">
-            <label class="form-label">Part Description</label>
-            <textarea
-                name="part_description"
-                class="form-control"
-                rows="2">
-            </textarea>
-        </div>
+                <p class="text-muted mb-0">
+                    Add one or more components if the craft contains distinct parts.
+                </p>
 
-        <div class="row">
-
-            <div class="col-md-6 mb-3">
-                <label class="form-label">Part Material</label>
-                <input
-                    type="text"
-                    name="part_material"
-                    class="form-control"
-                >
             </div>
 
-            <div class="col-md-6 mb-3">
-                <label class="form-label">Technique</label>
-                <input
-                    type="text"
-                    name="part_technique"
-                    class="form-control"
-                >
-            </div>
+            <button
+                type="button"
+                class="btn btn-outline-dark"
+                id="add-part-btn">
+                + Add Part
+            </button>
 
         </div>
 
-        <div class="row">
 
-            <div class="col-md-4 mb-3">
-                <label class="form-label">Tool</label>
-                <input
-                    type="text"
-                    name="part_tool"
-                    class="form-control"
-                >
-            </div>
+        <div id="parts-container"></div>
 
-            <div class="col-md-4 mb-3">
-                <label class="form-label">Color</label>
-                <input
-                    type="text"
-                    name="part_color"
-                    class="form-control"
-                >
-            </div>
 
-            <div class="col-md-4 mb-3">
-                <label class="form-label">Part Pattern</label>
-                <input
-                    type="text"
-                    name="part_pattern"
-                    class="form-control"
-                >
-            </div>
+        <!-- SUBMIT -->
+
+        <div class="mt-4">
+
+            <button
+                type="submit"
+                class="btn btn-dark">
+                Create Craft
+            </button>
 
         </div>
-
-        <button
-            type="submit"
-            class="btn btn-dark">
-            Create Craft
-        </button>
 
     </form>
 
 </div>
+
+
+<!-- LEAFLET -->
+
 <link
     rel="stylesheet"
     href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
@@ -288,37 +306,276 @@ Create Craft - Indigenous Crafts
     src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
 </script>
 
+
 <script>
-    const map = L.map("location-map").setView([20, 0], 2);
+
+    // =====================================================
+    // LOCATION MAP
+    // =====================================================
+
+    const map = L.map(
+        "location-map"
+    ).setView(
+        [20, 0],
+        2
+    );
+
 
     L.tileLayer(
         "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
         {
-            attribution: "&copy; OpenStreetMap contributors"
+            attribution:
+                "&copy; OpenStreetMap contributors"
         }
     ).addTo(map);
 
+
     let marker = null;
 
-    map.on("click", function(event) {
 
-        const latitude = event.latlng.lat;
-        const longitude = event.latlng.lng;
+    map.on(
+        "click",
+        function(event) {
 
-        document.getElementById("latitude").value =
-            latitude.toFixed(6);
+            const latitude =
+                event.latlng.lat;
 
-        document.getElementById("longitude").value =
-            longitude.toFixed(6);
+            const longitude =
+                event.latlng.lng;
 
-        if (marker) {
-            map.removeLayer(marker);
+
+            document
+                .getElementById("latitude")
+                .value =
+                latitude.toFixed(6);
+
+
+            document
+                .getElementById("longitude")
+                .value =
+                longitude.toFixed(6);
+
+
+            if (marker) {
+
+                map.removeLayer(
+                    marker
+                );
+
+            }
+
+
+            marker = L.marker(
+                [
+                    latitude,
+                    longitude
+                ]
+            ).addTo(map);
+
         }
+    );
 
-        marker = L.marker(
-            [latitude, longitude]
-        ).addTo(map);
-    });
+
+    // =====================================================
+    // DYNAMIC CRAFT PARTS
+    // =====================================================
+
+    const partsContainer =
+        document.getElementById(
+            "parts-container"
+        );
+
+
+    const addPartButton =
+        document.getElementById(
+            "add-part-btn"
+        );
+
+
+    let partCounter = 0;
+
+
+    function addPart() {
+
+        partCounter++;
+
+
+        const part =
+            document.createElement(
+                "div"
+            );
+
+
+        part.className =
+            "card shadow-sm border-0 mb-4";
+
+
+        part.innerHTML = `
+
+            <div class="card-body">
+
+                <div
+                    class="d-flex justify-content-between align-items-center mb-3">
+
+                    <h5 class="mb-0">
+                        Part ${partCounter}
+                    </h5>
+
+
+                    <button
+                        type="button"
+                        class="btn btn-sm btn-outline-danger remove-part">
+                        Remove
+                    </button>
+
+                </div>
+
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Part Name
+                    </label>
+
+                    <input
+                        type="text"
+                        name="part_name"
+                        class="form-control"
+                        placeholder="e.g. Handle, Lid, Basket Body"
+                    >
+
+                </div>
+
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Description
+                    </label>
+
+                    <textarea
+                        name="part_description"
+                        class="form-control"
+                        rows="2"></textarea>
+
+                </div>
+
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">
+                            Material
+                        </label>
+
+                        <input
+                            type="text"
+                            name="part_material"
+                            class="form-control"
+                        >
+
+                    </div>
+
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">
+                            Technique
+                        </label>
+
+                        <input
+                            type="text"
+                            name="part_technique"
+                            class="form-control"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div class="row">
+
+                    <div class="col-md-4 mb-3">
+
+                        <label class="form-label">
+                            Tool
+                        </label>
+
+                        <input
+                            type="text"
+                            name="part_tool"
+                            class="form-control"
+                        >
+
+                    </div>
+
+
+                    <div class="col-md-4 mb-3">
+
+                        <label class="form-label">
+                            Color
+                        </label>
+
+                        <input
+                            type="text"
+                            name="part_color"
+                            class="form-control"
+                        >
+
+                    </div>
+
+
+                    <div class="col-md-4 mb-3">
+
+                        <label class="form-label">
+                            Pattern
+                        </label>
+
+                        <input
+                            type="text"
+                            name="part_pattern"
+                            class="form-control"
+                        >
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        `;
+
+
+        const removeButton =
+            part.querySelector(
+                ".remove-part"
+            );
+
+
+        removeButton.addEventListener(
+            "click",
+            function() {
+
+                part.remove();
+
+            }
+        );
+
+
+        partsContainer.appendChild(
+            part
+        );
+
+    }
+
+
+    addPartButton.addEventListener(
+        "click",
+        addPart
+    );
+
 </script>
 
 {% endblock %}

@@ -54,10 +54,9 @@ def login():
 
     return render_template("login.html")
 
-
-
 @bp.route("/create_craft", methods=["GET", "POST"])
 def create_craft():
+
     if request.method == "POST":
 
         name = request.form["name"]
@@ -83,6 +82,10 @@ def create_craft():
         if user is None:
             return "Please register a user first.", 400
 
+        # --------------------------------------------------
+        # CREATE CRAFT
+        # --------------------------------------------------
+
         new_craft = Craft(
             name=name,
             craft_type=craft_type,
@@ -101,10 +104,17 @@ def create_craft():
         )
 
         db.session.add(new_craft)
+
+        # ID is needed before creating image / parts
         db.session.flush()
 
-        # Image
+
+        # --------------------------------------------------
+        # IMAGE
+        # --------------------------------------------------
+
         if image_url:
+
             craft_image = CraftImage(
                 image_path=image_url,
                 craft_id=new_craft.id
@@ -112,26 +122,78 @@ def create_craft():
 
             db.session.add(craft_image)
 
-        # Optional Craft Part
-        part_name = request.form.get("part_name")
 
-        if part_name:
+        # --------------------------------------------------
+        # MULTIPLE CRAFT PARTS
+        # --------------------------------------------------
+
+        part_names = request.form.getlist("part_name")
+        part_descriptions = request.form.getlist("part_description")
+        part_materials = request.form.getlist("part_material")
+        part_techniques = request.form.getlist("part_technique")
+        part_tools = request.form.getlist("part_tool")
+        part_colors = request.form.getlist("part_color")
+        part_patterns = request.form.getlist("part_pattern")
+
+
+        for index, part_name in enumerate(part_names):
+
+            if not part_name.strip():
+                continue
 
             craft_part = CraftPart(
                 name=part_name,
-                description=request.form.get("part_description"),
-                material=request.form.get("part_material"),
-                technique=request.form.get("part_technique"),
-                tool=request.form.get("part_tool"),
-                color=request.form.get("part_color"),
-                pattern=request.form.get("part_pattern"),
+
+                description=(
+                    part_descriptions[index]
+                    if index < len(part_descriptions)
+                    else None
+                ),
+
+                material=(
+                    part_materials[index]
+                    if index < len(part_materials)
+                    else None
+                ),
+
+                technique=(
+                    part_techniques[index]
+                    if index < len(part_techniques)
+                    else None
+                ),
+
+                tool=(
+                    part_tools[index]
+                    if index < len(part_tools)
+                    else None
+                ),
+
+                color=(
+                    part_colors[index]
+                    if index < len(part_colors)
+                    else None
+                ),
+
+                pattern=(
+                    part_patterns[index]
+                    if index < len(part_patterns)
+                    else None
+                ),
+
                 craft_id=new_craft.id
             )
 
             db.session.add(craft_part)
 
+
+        # --------------------------------------------------
+        # SAVE EVERYTHING
+        # --------------------------------------------------
+
         db.session.commit()
 
+
+        # Redirect to the newly-created craft
         return redirect(
             url_for(
                 "main.craft_detail",
@@ -139,5 +201,39 @@ def create_craft():
             )
         )
 
+
     return render_template("create_craft.html")
 
+@bp.route("/crafts")
+def crafts():
+
+    search_query = request.args.get("q", "").strip()
+
+    if search_query:
+        all_crafts = Craft.query.filter(
+            Craft.name.ilike(f"%{search_query}%")
+        ).all()
+    else:
+        all_crafts = Craft.query.all()
+
+    return render_template(
+        "crafts.html",
+        crafts=all_crafts
+    )
+
+
+@bp.route("/craft_detail/<int:craft_id>")
+def craft_detail(craft_id):
+
+    craft = db.session.get(
+        Craft,
+        craft_id
+    )
+
+    if craft is None:
+        return "Craft not found.", 404
+
+    return render_template(
+        "craft_detail.html",
+        craft=craft
+    )
