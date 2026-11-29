@@ -22,3 +22,25 @@ body {
 .detail-section {
     margin-bottom: 30px;
 }
+
+.detail-section {
+    margin-bottom: 40px;
+}
+
+.detail-section h3 {
+    margin-bottom: 18px;
+    font-weight: 600;
+}
+
+.card {
+    border-radius: 14px;
+}
+
+#craft-map {
+    width: 100%;
+    min-height: 350px;
+}
+
+.badge {
+    font-weight: 500;
+}

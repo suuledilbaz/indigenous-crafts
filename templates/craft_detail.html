@@ -1,75 +1,301 @@
 {% extends "base.html" %}
 
-{% block title %}
-{{ craft.name }} - Indigenous Crafts
-{% endblock %}
+{% block title %}{{ craft.name }} - Indigenous Crafts{% endblock %}
 
 {% block content %}
 
-<div class="row">
+<div class="row g-5">
 
+    <!-- LEFT COLUMN -->
     <div class="col-lg-8">
 
-        <h1 class="page-title">
-            {{ craft.name }}
-        </h1>
+        <div class="mb-4">
+            <span class="badge bg-dark mb-2">{{ craft.craft_type }}</span>
 
-        <div class="card shadow-sm mb-4">
+            <h1 class="display-5 fw-bold">
+                {{ craft.name }}
+            </h1>
 
-            <div class="card-body">
+            <p class="text-muted fs-5">
+                📍 {{ craft.location }}
+                {% if craft.culture %}
+                    · {{ craft.culture }}
+                {% endif %}
+            </p>
+        </div>
+
+
+        <!-- DESCRIPTION -->
+        {% if craft.description %}
+        <section class="detail-section">
+            <h3>About the Craft</h3>
+            <p class="fs-5">
+                {{ craft.description }}
+            </p>
+        </section>
+        {% endif %}
+
+
+        <!-- STORY -->
+        {% if craft.story %}
+        <section class="detail-section">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <h3>Story & Background</h3>
+                    <p class="mb-0">
+                        {{ craft.story }}
+                    </p>
+                </div>
+            </div>
+        </section>
+        {% endif %}
+
+
+        <!-- CULTURAL INFORMATION -->
+        {% if craft.cultural_information %}
+        <section class="detail-section">
+            <h3>Cultural Information</h3>
+            <p>
+                {{ craft.cultural_information }}
+            </p>
+        </section>
+        {% endif %}
+
+
+        <!-- DISTINGUISHED FEATURES -->
+        {% if craft.distinguished_features %}
+        <section class="detail-section">
+            <h3>Distinguished Features</h3>
+            <p>
+                {{ craft.distinguished_features }}
+            </p>
+        </section>
+        {% endif %}
+
+
+        <!-- COMPONENTS / PARTS -->
+        {% if craft.parts %}
+        <section class="detail-section">
+            <h3>Craft Components</h3>
+
+            <div class="row g-3">
+                {% for part in craft.parts %}
+                <div class="col-md-6">
+                    <div class="card h-100 shadow-sm border-0">
+                        <div class="card-body">
+
+                            <h5 class="card-title">
+                                {{ part.name }}
+                            </h5>
+
+                            {% if part.description %}
+                            <p>{{ part.description }}</p>
+                            {% endif %}
+
+                            <ul class="list-unstyled mb-0">
+
+                                {% if part.material %}
+                                <li>
+                                    <strong>Material:</strong>
+                                    {{ part.material }}
+                                </li>
+                                {% endif %}
+
+                                {% if part.technique %}
+                                <li>
+                                    <strong>Technique:</strong>
+                                    {{ part.technique }}
+                                </li>
+                                {% endif %}
+
+                                {% if part.tool %}
+                                <li>
+                                    <strong>Tool:</strong>
+                                    {{ part.tool }}
+                                </li>
+                                {% endif %}
+
+                                {% if part.color %}
+                                <li>
+                                    <strong>Color:</strong>
+                                    {{ part.color }}
+                                </li>
+                                {% endif %}
+
+                                {% if part.pattern %}
+                                <li>
+                                    <strong>Pattern:</strong>
+                                    {{ part.pattern }}
+                                </li>
+                                {% endif %}
+
+                            </ul>
+
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
+
+
+        <!-- MAP -->
+        {% if craft.latitude and craft.longitude %}
+        <section class="detail-section">
+            <h3>Location</h3>
+
+            <div
+                id="craft-map"
+                style="height: 350px; border-radius: 12px;">
+            </div>
+        </section>
+        {% endif %}
+
+    </div>
+
+
+    <!-- RIGHT COLUMN -->
+    <div class="col-lg-4">
+
+        <div class="card shadow-sm border-0 sticky-top"
+             style="top: 90px;">
+
+            <div class="card-body p-4">
+
+                <h4 class="mb-4">
+                    Craft Details
+                </h4>
 
                 <p>
-                    <strong>Craft Type:</strong>
+                    <strong>Craft Type</strong><br>
                     {{ craft.craft_type }}
                 </p>
 
+                {% if craft.culture %}
                 <p>
-                    <strong>Location:</strong>
+                    <strong>Culture / Community</strong><br>
+                    {{ craft.culture }}
+                </p>
+                {% endif %}
+
+                <p>
+                    <strong>Location</strong><br>
                     {{ craft.location }}
                 </p>
 
+                {% if craft.material %}
                 <p>
-                    <strong>Material:</strong>
+                    <strong>Material</strong><br>
                     {{ craft.material }}
                 </p>
+                {% endif %}
 
+                {% if craft.production_method %}
                 <p>
-                    <strong>Pattern:</strong>
+                    <strong>Production Method</strong><br>
+                    {{ craft.production_method }}
+                </p>
+                {% endif %}
+
+                {% if craft.pattern %}
+                <p>
+                    <strong>Pattern</strong><br>
                     {{ craft.pattern }}
                 </p>
+                {% endif %}
+
+
+                <!-- MEASUREMENTS -->
+                {% if craft.measurements %}
+                <hr>
+
+                <h5>Measurements</h5>
+
+                {% for measurement in craft.measurements %}
+                <div>
+                    {{ measurement.name }}:
+                    <strong>
+                        {{ measurement.value }}
+                        {{ measurement.unit }}
+                    </strong>
+                </div>
+                {% endfor %}
+                {% endif %}
+
+
+                <!-- TAGS -->
+                {% if craft.tags %}
+                <hr>
+
+                <h5>Tags</h5>
+
+                {% for tag in craft.tags %}
+                <span class="badge text-bg-light border me-1 mb-1">
+                    {{ tag.name }}
+                </span>
+                {% endfor %}
+                {% endif %}
 
             </div>
 
         </div>
 
-        <div class="detail-section">
-            <h3>Description</h3>
-            <p>{{ craft.description or "No description available." }}</p>
-        </div>
-
-        <div class="detail-section">
-            <h3>Production Method</h3>
-            <p>{{ craft.production_method or "Not specified." }}</p>
-        </div>
-
-        <div class="detail-section">
-            <h3>Story / Background</h3>
-            <p>{{ craft.story or "No story available." }}</p>
-        </div>
-
-        <div class="detail-section">
-            <h3>Cultural Information</h3>
-            <p>{{ craft.cultural_information or "Not specified." }}</p>
-        </div>
-
-        <a
-            href="/crafts"
-            class="btn btn-outline-dark">
-            Back to Crafts
-        </a>
-
     </div>
 
 </div>
+
+
+<div class="mt-5">
+    <a href="{{ url_for('main.crafts') }}"
+       class="btn btn-outline-dark">
+        ← Back to Crafts
+    </a>
+</div>
+
+
+{% if craft.latitude and craft.longitude %}
+
+<link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+/>
+
+<script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+</script>
+
+<script>
+
+    const latitude = {{ craft.latitude }};
+    const longitude = {{ craft.longitude }};
+
+    const map = L.map(
+        'craft-map'
+    ).setView(
+        [latitude, longitude],
+        7
+    );
+
+    L.tileLayer(
+        'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+        {
+            attribution:
+                '&copy; OpenStreetMap contributors'
+        }
+    ).addTo(map);
+
+    L.marker(
+        [latitude, longitude]
+    )
+    .addTo(map)
+    .bindPopup(
+        "{{ craft.name }}"
+    )
+    .openPopup();
+
+</script>
+
+{% endif %}
 
 {% endblock %}
