@@ -1,18 +1,11 @@
 from storage.models import User
 from storage.models import User, Craft
 
-
-
-
-
 def test_home(client):
     response = client.get("/")
 
     assert response.status_code == 200
-    assert b"RUNNING YAY" in response.data
-
-
-
+    assert b"Discover Indigenous Crafts" in response.data
 
 def test_register_user(client, app):
     response = client.post(
