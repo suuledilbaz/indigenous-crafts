@@ -12,7 +12,9 @@ Create Craft - Indigenous Crafts
 
     <form method="POST">
 
-        <!-- BASIC INFORMATION -->
+        <!-- =====================================================
+        BASIC INFORMATION
+        ====================================================== -->
 
         <div class="mb-3">
             <label class="form-label">Craft Name</label>
@@ -44,93 +46,105 @@ Create Craft - Indigenous Crafts
             >
         </div>
 
-<!-- LOCATION -->
 
-<div class="mb-3">
-    <label class="form-label">Location</label>
+        <!-- =====================================================
+        LOCATION
+        ====================================================== -->
 
-    <div class="input-group">
-        <input
-            type="text"
-            id="location"
-            name="location"
-            class="form-control"
-            placeholder="e.g. Connemara, County Galway, Ireland"
-            required
-        >
+        <div class="mb-3">
 
-        <button
-            type="button"
-            id="search-location-btn"
-            class="btn btn-outline-dark">
-            Search on Map
-        </button>
-    </div>
+            <label class="form-label">
+                Location
+            </label>
 
-    <small class="text-muted">
-        Enter a place name and search for it on the map.
-    </small>
-</div>
+            <div class="input-group">
 
+                <input
+                    type="text"
+                    id="location"
+                    name="location"
+                    class="form-control"
+                    placeholder="e.g. Connemara, County Galway, Ireland"
+                    required
+                >
 
-<div class="mb-4">
+                <button
+                    type="button"
+                    id="search-location-btn"
+                    class="btn btn-outline-dark">
+                    Search on Map
+                </button>
 
-    <label class="form-label">
-        Select Location on Map
-    </label>
+            </div>
 
-    <div
-        id="location-map"
-        style="height: 350px; border-radius: 12px;">
-    </div>
+            <small class="text-muted">
+                Enter a place name and search for it on the map.
+            </small>
 
-    <small class="text-muted">
-        You can also click on the map to adjust the location.
-    </small>
-
-</div>
+        </div>
 
 
-<div class="row">
+        <div class="mb-4">
 
-    <div class="col-md-6 mb-3">
+            <label class="form-label">
+                Select Location on Map
+            </label>
 
-        <label class="form-label">
-            Latitude
-        </label>
+            <div
+                id="location-map"
+                style="height: 350px; border-radius: 12px;">
+            </div>
 
-        <input
-            type="number"
-            step="any"
-            id="latitude"
-            name="latitude"
-            class="form-control"
-            readonly
-        >
+            <small class="text-muted">
+                You can also click on the map to adjust the selected location.
+            </small>
 
-    </div>
-
-    <div class="col-md-6 mb-3">
-
-        <label class="form-label">
-            Longitude
-        </label>
-
-        <input
-            type="number"
-            step="any"
-            id="longitude"
-            name="longitude"
-            class="form-control"
-            readonly
-        >
-
-    </div>
-
-</div>
+        </div>
 
 
-        <!-- IMAGE -->
+        <div class="row">
+
+            <div class="col-md-6 mb-3">
+
+                <label class="form-label">
+                    Latitude
+                </label>
+
+                <input
+                    type="number"
+                    step="any"
+                    id="latitude"
+                    name="latitude"
+                    class="form-control"
+                    readonly
+                >
+
+            </div>
+
+
+            <div class="col-md-6 mb-3">
+
+                <label class="form-label">
+                    Longitude
+                </label>
+
+                <input
+                    type="number"
+                    step="any"
+                    id="longitude"
+                    name="longitude"
+                    class="form-control"
+                    readonly
+                >
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================================
+        IMAGE
+        ====================================================== -->
 
         <div class="mb-3">
 
@@ -148,7 +162,9 @@ Create Craft - Indigenous Crafts
         </div>
 
 
-        <!-- DESCRIPTION -->
+        <!-- =====================================================
+        DESCRIPTION
+        ====================================================== -->
 
         <div class="mb-3">
 
@@ -164,7 +180,9 @@ Create Craft - Indigenous Crafts
         </div>
 
 
-        <!-- MATERIAL -->
+        <!-- =====================================================
+        MATERIAL
+        ====================================================== -->
 
         <div class="mb-3">
 
@@ -181,7 +199,9 @@ Create Craft - Indigenous Crafts
         </div>
 
 
-        <!-- PRODUCTION METHOD -->
+        <!-- =====================================================
+        PRODUCTION METHOD
+        ====================================================== -->
 
         <div class="mb-3">
 
@@ -197,7 +217,9 @@ Create Craft - Indigenous Crafts
         </div>
 
 
-        <!-- PATTERN -->
+        <!-- =====================================================
+        PATTERN
+        ====================================================== -->
 
         <div class="mb-3">
 
@@ -214,7 +236,9 @@ Create Craft - Indigenous Crafts
         </div>
 
 
-        <!-- STORY -->
+        <!-- =====================================================
+        STORY
+        ====================================================== -->
 
         <div class="mb-3">
 
@@ -230,7 +254,9 @@ Create Craft - Indigenous Crafts
         </div>
 
 
-        <!-- CULTURAL INFORMATION -->
+        <!-- =====================================================
+        CULTURAL INFORMATION
+        ====================================================== -->
 
         <div class="mb-3">
 
@@ -246,7 +272,9 @@ Create Craft - Indigenous Crafts
         </div>
 
 
-        <!-- DISTINGUISHED FEATURES -->
+        <!-- =====================================================
+        DISTINGUISHED FEATURES
+        ====================================================== -->
 
         <div class="mb-3">
 
@@ -262,7 +290,76 @@ Create Craft - Indigenous Crafts
         </div>
 
 
-        <!-- CRAFT PARTS -->
+        <!-- =====================================================
+        TAGS
+        ====================================================== -->
+
+        <hr class="my-4">
+
+        <h4>
+            Tags
+        </h4>
+
+        <p class="text-muted">
+            Add keywords that help describe and find this craft.
+        </p>
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Tags
+            </label>
+
+            <input
+                type="text"
+                name="tags"
+                class="form-control"
+                placeholder="e.g. weaving, wool, geometric, basketry"
+            >
+
+            <small class="text-muted">
+                Separate tags with commas.
+            </small>
+
+        </div>
+
+
+        <!-- =====================================================
+        MEASUREMENTS
+        ====================================================== -->
+
+        <hr class="my-4">
+
+        <div
+            class="d-flex justify-content-between align-items-center mb-3">
+
+            <div>
+
+                <h4 class="mb-1">
+                    Measurements
+                </h4>
+
+                <p class="text-muted mb-0">
+                    Add one or more measurements for the craft.
+                </p>
+
+            </div>
+
+            <button
+                type="button"
+                id="add-measurement-btn"
+                class="btn btn-outline-dark">
+                + Add Measurement
+            </button>
+
+        </div>
+
+        <div id="measurements-container"></div>
+
+
+        <!-- =====================================================
+        CRAFT COMPONENTS / PARTS
+        ====================================================== -->
 
         <hr class="my-4">
 
@@ -290,11 +387,12 @@ Create Craft - Indigenous Crafts
 
         </div>
 
-
         <div id="parts-container"></div>
 
 
-        <!-- SUBMIT -->
+        <!-- =====================================================
+        SUBMIT
+        ====================================================== -->
 
         <div class="mt-4">
 
@@ -311,7 +409,9 @@ Create Craft - Indigenous Crafts
 </div>
 
 
-<!-- LEAFLET -->
+<!-- =====================================================
+LEAFLET
+====================================================== -->
 
 <link
     rel="stylesheet"
@@ -348,37 +448,60 @@ Create Craft - Indigenous Crafts
 
     let marker = null;
 
-    function setMapLocation(latitude, longitude, zoom = 10) {
+
+    function setMapLocation(
+        latitude,
+        longitude,
+        zoom = 10
+    ) {
 
         document
             .getElementById("latitude")
-            .value = latitude.toFixed(6);
+            .value =
+            latitude.toFixed(6);
+
 
         document
             .getElementById("longitude")
-            .value = longitude.toFixed(6);
+            .value =
+            longitude.toFixed(6);
 
 
         if (marker) {
-            map.removeLayer(marker);
+
+            map.removeLayer(
+                marker
+            );
+
         }
 
 
         marker = L.marker(
-            [latitude, longitude]
+            [
+                latitude,
+                longitude
+            ]
         ).addTo(map);
 
 
         map.setView(
-            [latitude, longitude],
+            [
+                latitude,
+                longitude
+            ],
             zoom
         );
+
     }
+
+
+    // Click directly on map
 
     map.on(
         "click",
         function(event) {
-              setMapLocation(
+
+            setMapLocation(
                 event.latlng.lat,
                 event.latlng.lng,
                 map.getZoom()
@@ -403,7 +526,10 @@ Create Craft - Indigenous Crafts
         async function() {
 
             const locationInput =
-                document.getElementById("location");
+                document.getElementById(
+                    "location"
+                );
+
 
             const query =
                 locationInput.value.trim();
@@ -416,10 +542,13 @@ Create Craft - Indigenous Crafts
                 );
 
                 return;
+
             }
 
 
-            searchLocationButton.disabled = true;
+            searchLocationButton.disabled =
+                true;
+
 
             searchLocationButton.textContent =
                 "Searching...";
@@ -427,34 +556,45 @@ Create Craft - Indigenous Crafts
 
             try {
 
-                const response = await fetch(
-                    "https://nominatim.openstreetmap.org/search" +
-                    "?format=json" +
-                    "&limit=1" +
-                    "&q=" +
-                    encodeURIComponent(query)
-                );
+                const response =
+                    await fetch(
+                        "https://nominatim.openstreetmap.org/search" +
+                        "?format=json" +
+                        "&limit=1" +
+                        "&q=" +
+                        encodeURIComponent(
+                            query
+                        )
+                    );
 
 
                 const results =
                     await response.json();
 
 
-                if (results.length === 0) {
+                if (
+                    results.length === 0
+                ) {
 
                     alert(
                         "Location could not be found."
                     );
 
                     return;
+
                 }
 
 
                 const latitude =
-                    parseFloat(results[0].lat);
+                    parseFloat(
+                        results[0].lat
+                    );
+
 
                 const longitude =
-                    parseFloat(results[0].lon);
+                    parseFloat(
+                        results[0].lon
+                    );
 
 
                 setMapLocation(
@@ -466,7 +606,10 @@ Create Craft - Indigenous Crafts
             }
             catch (error) {
 
-                console.error(error);
+                console.error(
+                    error
+                );
+
 
                 alert(
                     "An error occurred while searching for the location."
@@ -475,15 +618,17 @@ Create Craft - Indigenous Crafts
             }
             finally {
 
-                searchLocationButton.disabled = false;
+                searchLocationButton.disabled =
+                    false;
+
 
                 searchLocationButton.textContent =
                     "Search on Map";
+
             }
 
         }
     );
-
 
 
     // =====================================================
@@ -530,7 +675,6 @@ Create Craft - Indigenous Crafts
                     <h5 class="mb-0">
                         Part ${partCounter}
                     </h5>
-
 
                     <button
                         type="button"
@@ -684,6 +828,166 @@ Create Craft - Indigenous Crafts
     addPartButton.addEventListener(
         "click",
         addPart
+    );
+
+
+    // =====================================================
+    // DYNAMIC MEASUREMENTS
+    // =====================================================
+
+    const measurementsContainer =
+        document.getElementById(
+            "measurements-container"
+        );
+
+
+    const addMeasurementButton =
+        document.getElementById(
+            "add-measurement-btn"
+        );
+
+
+    let measurementCounter = 0;
+
+
+    function addMeasurement() {
+
+        measurementCounter++;
+
+
+        const measurement =
+            document.createElement(
+                "div"
+            );
+
+
+        measurement.className =
+            "card shadow-sm border-0 mb-3";
+
+
+        measurement.innerHTML = `
+
+            <div class="card-body">
+
+                <div
+                    class="d-flex justify-content-between align-items-center mb-3">
+
+                    <h6 class="mb-0">
+                        Measurement ${measurementCounter}
+                    </h6>
+
+                    <button
+                        type="button"
+                        class="btn btn-sm btn-outline-danger remove-measurement">
+                        Remove
+                    </button>
+
+                </div>
+
+
+                <div class="row">
+
+                    <div class="col-md-5 mb-3">
+
+                        <label class="form-label">
+                            Measurement Name
+                        </label>
+
+                        <input
+                            type="text"
+                            name="measurement_name"
+                            class="form-control"
+                            placeholder="e.g. Width, Height, Diameter, Weight"
+                        >
+
+                    </div>
+
+
+                    <div class="col-md-4 mb-3">
+
+                        <label class="form-label">
+                            Value
+                        </label>
+
+                        <input
+                            type="number"
+                            step="any"
+                            name="measurement_value"
+                            class="form-control"
+                        >
+
+                    </div>
+
+
+                    <div class="col-md-3 mb-3">
+
+                        <label class="form-label">
+                            Unit
+                        </label>
+
+                        <select
+                            name="measurement_unit"
+                            class="form-select">
+
+                            <option value="cm">
+                                cm
+                            </option>
+
+                            <option value="mm">
+                                mm
+                            </option>
+
+                            <option value="m">
+                                m
+                            </option>
+
+                            <option value="inch">
+                                inch
+                            </option>
+
+                            <option value="g">
+                                g
+                            </option>
+
+                            <option value="kg">
+                                kg
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        `;
+
+
+        measurement
+            .querySelector(
+                ".remove-measurement"
+            )
+            .addEventListener(
+                "click",
+                function() {
+
+                    measurement.remove();
+
+                }
+            );
+
+
+        measurementsContainer.appendChild(
+            measurement
+        );
+
+    }
+
+
+    addMeasurementButton.addEventListener(
+        "click",
+        addMeasurement
     );
 
 </script>
