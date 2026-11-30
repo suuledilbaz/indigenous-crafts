@@ -1,5 +1,4 @@
-from flask import Blueprint, render_template, request, redirect, url_for
-
+from flask import Blueprint, render_template, request, redirect, url_for, session, flash
 from storage.models import (
     db,
     User,
@@ -45,7 +44,7 @@ def register():
         ).first()
 
         if existing_user:
-            return "This email is already registered."
+            return "This email is already registered.", 400
 
         new_user = User(
             email=email,
@@ -55,7 +54,12 @@ def register():
         db.session.add(new_user)
         db.session.commit()
 
-        return "Registration successful!"
+        # User is automatically logged in after registration
+        session["user_id"] = new_user.id
+
+        return redirect(
+            url_for("main.home")
+        )
 
     return render_template("register.html")
 
@@ -77,12 +81,16 @@ def login():
         ).first()
 
         if user is None:
-            return "User not found."
+            return "User not found.", 404
 
         if user.password != password:
-            return "Incorrect password."
+            return "Incorrect password.", 401
 
-        return "Login successful!"
+        session["user_id"] = user.id
+
+        return redirect(
+            url_for("main.home")
+        )
 
     return render_template("login.html")
 
@@ -93,6 +101,24 @@ def login():
 
 @bp.route("/create_craft", methods=["GET", "POST"])
 def create_craft():
+    user_id = session.get("user_id")
+
+    if user_id is None:
+        return redirect(
+            url_for("main.login")
+        )
+
+    user = db.session.get(
+        User,
+        user_id
+    )
+
+    if user is None:
+        session.clear()
+
+        return redirect(
+            url_for("main.login")
+        )
 
     if request.method == "POST":
 
@@ -124,7 +150,6 @@ def create_craft():
 
         image_url = request.form.get("image_url")
 
-        user = User.query.first()
 
         if user is None:
             return "Please register a user first.", 400
@@ -402,4 +427,13 @@ def craft_detail(craft_id):
     return render_template(
         "craft_detail.html",
         craft=craft
+    )
+
+@bp.route("/logout")
+def logout():
+
+    session.clear()
+
+    return redirect(
+        url_for("main.home")
     )
