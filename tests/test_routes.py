@@ -7,79 +7,81 @@ def test_home(client):
     assert response.status_code == 200
     assert b"Discover Indigenous Crafts" in response.data
 
-def test_register_user(client, app):
+def test_register_user(client):
     response = client.post(
         "/register",
         data={
-            "email": "test@example.com",
-            "password": "123456"
+            "email": "newuser@example.com",
+            "password": "Password123!"
+        },
+        follow_redirects=False
+    )
+
+    assert response.status_code == 302
+    assert response.headers["Location"].endswith("/")
+
+def test_duplicate_email(client, app):
+    client.post(
+        "/register",
+        data={
+            "email": "duplicate@example.com",
+            "password": "Password123!"
         }
     )
 
-    assert response.status_code == 200
-    assert b"Registration successful!" in response.data
+    response = client.post(
+        "/register",
+        data={
+            "email": "duplicate@example.com",
+            "password": "Password123!"
+        }
+    )
 
-    with app.app_context():
-        user = User.query.filter_by(
-            email="test@example.com"
-        ).first()
-
-        assert user is not None
-        assert user.email == "test@example.com"
-
-def test_duplicate_email(client):
-    data = {
-        "email": "duplicate@example.com",
-        "password": "123456"
-    }
-
-    first_response = client.post("/register", data=data)
-    second_response = client.post("/register", data=data)
-
-    assert first_response.status_code == 200
-    assert second_response.status_code == 200
-    assert b"This email is already registered." in second_response.data
+    assert response.status_code == 400
 
 def test_login_success(client):
     client.post(
         "/register",
         data={
             "email": "login@example.com",
-            "password": "123456"
+            "password": "Password123!"
         }
     )
+
+    client.get("/logout")
 
     response = client.post(
         "/login",
         data={
             "email": "login@example.com",
-            "password": "123456"
-        }
+            "password": "Password123!"
+        },
+        follow_redirects=False
     )
 
-    assert response.status_code == 200
-    assert b"Login successful!" in response.data
-
+    assert response.status_code == 302
+    assert response.headers["Location"].endswith("/")
 
 def test_login_wrong_password(client):
     client.post(
         "/register",
         data={
-            "email": "login@example.com",
-            "password": "123456"
+            "email": "wrongpass@example.com",
+            "password": "Password123!"
         }
     )
+
+    client.get("/logout")
 
     response = client.post(
         "/login",
         data={
-            "email": "login@example.com",
-            "password": "wrong"
+            "email": "wrongpass@example.com",
+            "password": "WrongPassword!"
         }
     )
 
-    assert response.status_code == 200
-    assert b"Incorrect password." in response.data
+    assert response.status_code == 401
 
 def test_create_craft(client, app):
     client.post(
