@@ -650,70 +650,78 @@
 <script
     src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
 </script>
-
-
 <script>
 
-    // =====================================================
-    // BOOTSTRAP TOOLTIPS
-    // =====================================================
+    document.addEventListener(
+        "DOMContentLoaded",
+        function () {
 
-    const tooltipTriggerList =
-        document.querySelectorAll(
-            '[data-bs-toggle="tooltip"]'
-        );
+            // =====================================================
+            // BOOTSTRAP TOOLTIPS
+            // =====================================================
 
-    [...tooltipTriggerList].map(
-        element =>
-            new bootstrap.Tooltip(element)
+            const tooltipTriggerList =
+                document.querySelectorAll(
+                    '[data-bs-toggle="tooltip"]'
+                );
+
+            [...tooltipTriggerList].map(
+                element =>
+                    new bootstrap.Tooltip(element)
+            );
+
+
+            // =====================================================
+            // MAP
+            // =====================================================
+
+            {% if craft.latitude is not none and craft.longitude is not none %}
+
+                const craftLatitude =
+                    {{ craft.latitude }};
+
+                const craftLongitude =
+                    {{ craft.longitude }};
+
+                const craftMap = L.map(
+                    "craft-map"
+                ).setView(
+                    [
+                        craftLatitude,
+                        craftLongitude
+                    ],
+                    8
+                );
+
+                L.tileLayer(
+                    "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+                    {
+                        maxZoom: 19,
+                        attribution:
+                            "&copy; OpenStreetMap contributors"
+                    }
+                ).addTo(
+                    craftMap
+                );
+
+                L.marker(
+                    [
+                        craftLatitude,
+                        craftLongitude
+                    ]
+                )
+                .addTo(
+                    craftMap
+                )
+                .bindPopup(
+                    {{ craft.name | tojson }}
+                )
+                .openPopup();
+
+            {% endif %}
+
+        }
     );
-
-
-    // =====================================================
-    // MAP
-    // =====================================================
-
-    {% if craft.latitude is not none and craft.longitude is not none %}
-
-        const latitude = {{ craft.latitude }};
-        const longitude = {{ craft.longitude }};
-
-        const craftMap = L.map(
-            "craft-map"
-        ).setView(
-            [
-                latitude,
-                longitude
-            ],
-            8
-        );
-
-        L.tileLayer(
-            "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
-            {
-                maxZoom: 19,
-                attribution:
-                    "&copy; OpenStreetMap contributors"
-            }
-        ).addTo(
-            craftMap
-        );
-
-        L.marker(
-            [
-                latitude,
-                longitude
-            ]
-        )
-        .addTo(
-            craftMap
-        )
-        .bindPopup(
-            {{ craft.name | tojson }}
-        )
-        .openPopup();
-
-    {% endif %}
 
 </script>
 
