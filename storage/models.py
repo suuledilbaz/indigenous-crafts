@@ -1,17 +1,23 @@
-
 from flask_sqlalchemy import SQLAlchemy
+
 
 db = SQLAlchemy()
 
 
+# =========================================================
+# ASSOCIATION TABLES
+# =========================================================
+
 craft_tags = db.Table(
     "craft_tags",
+
     db.Column(
         "craft_id",
         db.Integer,
         db.ForeignKey("craft.id"),
         primary_key=True
     ),
+
     db.Column(
         "tag_id",
         db.Integer,
@@ -21,33 +27,120 @@ craft_tags = db.Table(
 )
 
 
-class User(db.Model):
-    id = db.Column(db.Integer, primary_key=True)
-    email = db.Column(db.String(120), unique=True, nullable=False)
-    password = db.Column(db.String(255), nullable=False)
-    about = db.Column(db.Text, nullable=True)
+# =========================================================
+# USER
+# =========================================================
 
+class User(db.Model):
+
+    id = db.Column(
+        db.Integer,
+        primary_key=True
+    )
+
+    email = db.Column(
+        db.String(120),
+        unique=True,
+        nullable=False
+    )
+
+    password = db.Column(
+        db.String(255),
+        nullable=False
+    )
+
+    about = db.Column(
+        db.Text,
+        nullable=True
+    )
+
+
+# =========================================================
+# CRAFT
+# =========================================================
 
 class Craft(db.Model):
-    id = db.Column(db.Integer, primary_key=True)
-    name = db.Column(db.String(200), nullable=False)
-    craft_type = db.Column(db.String(120), nullable=False)
-    description = db.Column(db.Text, nullable=True)
-    material = db.Column(db.String(120), nullable=True)
-    production_method = db.Column(db.Text, nullable=True)
-    story = db.Column(db.Text, nullable=True)
-    cultural_information = db.Column(db.Text, nullable=True)
-    pattern = db.Column(db.String(200), nullable=True)
-    location = db.Column(db.String(200), nullable=False)
-    culture = db.Column(db.String(150), nullable=True)
-    distinguished_features = db.Column(db.Text, nullable=True)
-    latitude = db.Column(db.Float, nullable=True)
-    longitude = db.Column(db.Float, nullable=True)
+
+    id = db.Column(
+        db.Integer,
+        primary_key=True
+    )
+
+    name = db.Column(
+        db.String(200),
+        nullable=False
+    )
+
+    craft_type = db.Column(
+        db.String(120),
+        nullable=False
+    )
+
+    description = db.Column(
+        db.Text,
+        nullable=True
+    )
+
+    material = db.Column(
+        db.String(120),
+        nullable=True
+    )
+
+    production_method = db.Column(
+        db.Text,
+        nullable=True
+    )
+
+    story = db.Column(
+        db.Text,
+        nullable=True
+    )
+
+    cultural_information = db.Column(
+        db.Text,
+        nullable=True
+    )
+
+    pattern = db.Column(
+        db.String(200),
+        nullable=True
+    )
+
+    location = db.Column(
+        db.String(200),
+        nullable=False
+    )
+
+    culture = db.Column(
+        db.String(150),
+        nullable=True
+    )
+
+    distinguished_features = db.Column(
+        db.Text,
+        nullable=True
+    )
+
+    latitude = db.Column(
+        db.Float,
+        nullable=True
+    )
+
+    longitude = db.Column(
+        db.Float,
+        nullable=True
+    )
 
     user_id = db.Column(
         db.Integer,
         db.ForeignKey("user.id"),
         nullable=False
+    )
+
+    # Contributor relationship
+    contributor = db.relationship(
+        "User",
+        backref="crafts"
     )
 
     tags = db.relationship(
@@ -57,10 +150,10 @@ class Craft(db.Model):
     )
 
     parts = db.relationship(
-    "CraftPart",
-    backref="craft",
-    cascade="all, delete-orphan"
-)
+        "CraftPart",
+        backref="craft",
+        cascade="all, delete-orphan"
+    )
 
     measurements = db.relationship(
         "Measurement",
@@ -75,16 +168,49 @@ class Craft(db.Model):
     )
 
 
-class Tag(db.Model):
-    id = db.Column(db.Integer, primary_key=True)
-    name = db.Column(db.String(100), unique=True, nullable=False)
+# =========================================================
+# TAG
+# =========================================================
 
+class Tag(db.Model):
+
+    id = db.Column(
+        db.Integer,
+        primary_key=True
+    )
+
+    name = db.Column(
+        db.String(100),
+        unique=True,
+        nullable=False
+    )
+
+
+# =========================================================
+# MEASUREMENT
+# =========================================================
 
 class Measurement(db.Model):
-    id = db.Column(db.Integer, primary_key=True)
-    name = db.Column(db.String(100), nullable=False)
-    value = db.Column(db.Float, nullable=False)
-    unit = db.Column(db.String(50), nullable=False)
+
+    id = db.Column(
+        db.Integer,
+        primary_key=True
+    )
+
+    name = db.Column(
+        db.String(100),
+        nullable=False
+    )
+
+    value = db.Column(
+        db.Float,
+        nullable=False
+    )
+
+    unit = db.Column(
+        db.String(50),
+        nullable=False
+    )
 
     craft_id = db.Column(
         db.Integer,
@@ -92,10 +218,22 @@ class Measurement(db.Model):
         nullable=False
     )
 
+
+# =========================================================
+# CRAFT IMAGE
+# =========================================================
 
 class CraftImage(db.Model):
-    id = db.Column(db.Integer, primary_key=True)
-    image_path = db.Column(db.String(500), nullable=False)
+
+    id = db.Column(
+        db.Integer,
+        primary_key=True
+    )
+
+    image_path = db.Column(
+        db.String(500),
+        nullable=False
+    )
 
     craft_id = db.Column(
         db.Integer,
@@ -103,25 +241,189 @@ class CraftImage(db.Model):
         nullable=False
     )
 
+
+# =========================================================
+# CRAFT PART
+# =========================================================
+
 class CraftPart(db.Model):
-    id = db.Column(db.Integer, primary_key=True)
 
-    name = db.Column(db.String(150), nullable=False)
+    id = db.Column(
+        db.Integer,
+        primary_key=True
+    )
 
-    description = db.Column(db.Text, nullable=True)
+    name = db.Column(
+        db.String(150),
+        nullable=False
+    )
 
-    material = db.Column(db.String(150), nullable=True)
+    description = db.Column(
+        db.Text,
+        nullable=True
+    )
 
-    technique = db.Column(db.String(150), nullable=True)
+    material = db.Column(
+        db.String(150),
+        nullable=True
+    )
 
-    tool = db.Column(db.String(150), nullable=True)
+    technique = db.Column(
+        db.String(150),
+        nullable=True
+    )
 
-    color = db.Column(db.String(100), nullable=True)
+    tool = db.Column(
+        db.String(150),
+        nullable=True
+    )
 
-    pattern = db.Column(db.String(150), nullable=True)
+    color = db.Column(
+        db.String(100),
+        nullable=True
+    )
+
+    pattern = db.Column(
+        db.String(150),
+        nullable=True
+    )
 
     craft_id = db.Column(
         db.Integer,
         db.ForeignKey("craft.id"),
         nullable=False
+    )
+
+
+# =========================================================
+# CONTROLLED VOCABULARY
+# =========================================================
+
+class CraftType(db.Model):
+
+    id = db.Column(
+        db.Integer,
+        primary_key=True
+    )
+
+    name = db.Column(
+        db.String(120),
+        unique=True,
+        nullable=False
+    )
+
+    definition = db.Column(
+        db.Text,
+        nullable=True
+    )
+
+
+class Material(db.Model):
+
+    id = db.Column(
+        db.Integer,
+        primary_key=True
+    )
+
+    name = db.Column(
+        db.String(120),
+        unique=True,
+        nullable=False
+    )
+
+    definition = db.Column(
+        db.Text,
+        nullable=True
+    )
+
+
+class Technique(db.Model):
+
+    id = db.Column(
+        db.Integer,
+        primary_key=True
+    )
+
+    name = db.Column(
+        db.String(120),
+        unique=True,
+        nullable=False
+    )
+
+    definition = db.Column(
+        db.Text,
+        nullable=True
+    )
+
+
+class Tool(db.Model):
+
+    id = db.Column(
+        db.Integer,
+        primary_key=True
+    )
+
+    name = db.Column(
+        db.String(120),
+        unique=True,
+        nullable=False
+    )
+
+    definition = db.Column(
+        db.Text,
+        nullable=True
+    )
+
+
+class Pattern(db.Model):
+
+    id = db.Column(
+        db.Integer,
+        primary_key=True
+    )
+
+    name = db.Column(
+        db.String(120),
+        unique=True,
+        nullable=False
+    )
+
+    definition = db.Column(
+        db.Text,
+        nullable=True
+    )
+
+
+# =========================================================
+# COLOR HIERARCHY
+# =========================================================
+
+class Color(db.Model):
+
+    id = db.Column(
+        db.Integer,
+        primary_key=True
+    )
+
+    name = db.Column(
+        db.String(100),
+        unique=True,
+        nullable=False
+    )
+
+    definition = db.Column(
+        db.Text,
+        nullable=True
+    )
+
+    parent_id = db.Column(
+        db.Integer,
+        db.ForeignKey("color.id"),
+        nullable=True
+    )
+
+    parent = db.relationship(
+        "Color",
+        remote_side=[id],
+        backref="shades"
     )

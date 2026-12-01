@@ -24,17 +24,60 @@ Create Craft - Indigenous Crafts
                 class="form-control"
                 required
             >
-        </div>
+       <div class="mb-3">
+    <label class="form-label">Craft Type</label>
 
-        <div class="mb-3">
-            <label class="form-label">Craft Type</label>
-            <input
-                type="text"
-                name="craft_type"
-                class="form-control"
-                required
-            >
-        </div>
+    <select
+        name="craft_type"
+        id="craft_type"
+        class="form-select"
+        required
+    >
+        <option value="">
+            Select craft type
+        </option>
+
+        {% for item in craft_types %}
+            <option value="{{ item.name }}">
+                {{ item.name }}
+            </option>
+        {% endfor %}
+
+        <option value="__add_new__">
+            + Add New Craft Type
+        </option>
+    </select>
+</div>
+
+<div
+    id="craft_type_new_container"
+    class="mb-3"
+    style="display: none;"
+>
+    <label class="form-label">
+        New Craft Type
+    </label>
+
+    <input
+        type="text"
+        id="craft_type_new"
+        name="craft_type_new"
+        class="form-control mb-2"
+        placeholder="Enter new craft type"
+    >
+
+    <label class="form-label">
+        Definition
+    </label>
+
+    <textarea
+        id="craft_type_definition"
+        name="craft_type_definition"
+        class="form-control"
+        rows="2"
+        placeholder="Enter a short definition"
+    ></textarea>
+</div>
 
         <div class="mb-3">
             <label class="form-label">Culture / Community</label>
@@ -184,20 +227,59 @@ Create Craft - Indigenous Crafts
         MATERIAL
         ====================================================== -->
 
-        <div class="mb-3">
+       <div class="mb-3">
+    <label class="form-label">Material</label>
 
-            <label class="form-label">
-                Material
-            </label>
+    <select
+        name="material"
+        id="material"
+        class="form-select"
+    >
+        <option value="">
+            Select material
+        </option>
 
-            <input
-                type="text"
-                name="material"
-                class="form-control"
-            >
+        {% for item in materials %}
+            <option value="{{ item.name }}">
+                {{ item.name }}
+            </option>
+        {% endfor %}
 
-        </div>
+        <option value="__add_new__">
+            + Add New Material
+        </option>
+    </select>
+</div>
 
+<div
+    id="material_new_container"
+    class="mb-3"
+    style="display: none;"
+>
+    <label class="form-label">
+        New Material
+    </label>
+
+    <input
+        type="text"
+        id="material_new"
+        name="material_new"
+        class="form-control mb-2"
+        placeholder="Enter new material"
+    >
+
+    <label class="form-label">
+        Definition
+    </label>
+
+    <textarea
+        id="material_definition"
+        name="material_definition"
+        class="form-control"
+        rows="2"
+        placeholder="Enter a short definition"
+    ></textarea>
+</div>
 
         <!-- =====================================================
         PRODUCTION METHOD
@@ -221,20 +303,59 @@ Create Craft - Indigenous Crafts
         PATTERN
         ====================================================== -->
 
-        <div class="mb-3">
+      <div class="mb-3">
+    <label class="form-label">Pattern</label>
 
-            <label class="form-label">
-                Pattern
-            </label>
+    <select
+        name="pattern"
+        id="pattern"
+        class="form-select"
+    >
+        <option value="">
+            Select pattern
+        </option>
 
-            <input
-                type="text"
-                name="pattern"
-                class="form-control"
-            >
+        {% for item in patterns %}
+            <option value="{{ item.name }}">
+                {{ item.name }}
+            </option>
+        {% endfor %}
 
-        </div>
+        <option value="__add_new__">
+            + Add New Pattern
+        </option>
+    </select>
+</div>
 
+<div
+    id="pattern_new_container"
+    class="mb-3"
+    style="display: none;"
+>
+    <label class="form-label">
+        New Pattern
+    </label>
+
+    <input
+        type="text"
+        id="pattern_new"
+        name="pattern_new"
+        class="form-control mb-2"
+        placeholder="Enter new pattern"
+    >
+
+    <label class="form-label">
+        Definition
+    </label>
+
+    <textarea
+        id="pattern_definition"
+        name="pattern_definition"
+        class="form-control"
+        rows="2"
+        placeholder="Enter a short definition"
+    ></textarea>
+</div>
 
         <!-- =====================================================
         STORY
@@ -691,12 +812,20 @@ LEAFLET
                         Part Name
                     </label>
 
-                    <input
-                        type="text"
-                        name="part_name"
-                        class="form-control"
-                        placeholder="e.g. Handle, Lid, Basket Body"
-                    >
+                  <select
+    name="part_material"
+    class="form-select"
+>
+    <option value="">
+        Select material
+    </option>
+
+    {% for item in materials %}
+        <option value="{{ item.name }}">
+            {{ item.name }}
+        </option>
+    {% endfor %}
+</select>
 
                 </div>
 
@@ -732,19 +861,29 @@ LEAFLET
                     </div>
 
 
-                    <div class="col-md-6 mb-3">
+                   <div class="col-md-6 mb-3">
 
-                        <label class="form-label">
-                            Technique
-                        </label>
+    <label class="form-label">
+        Technique
+    </label>
 
-                        <input
-                            type="text"
-                            name="part_technique"
-                            class="form-control"
-                        >
+    <select
+        name="part_technique"
+        class="form-select"
+    >
+        <option value="">
+            Select technique
+        </option>
 
-                    </div>
+        {% for item in techniques %}
+            <option value="{{ item.name }}">
+                {{ item.name }}
+            </option>
+        {% endfor %}
+
+    </select>
+
+</div>
 
                 </div>
 
@@ -757,11 +896,21 @@ LEAFLET
                             Tool
                         </label>
 
-                        <input
-                            type="text"
-                            name="part_tool"
-                            class="form-control"
-                        >
+                      <select
+    name="part_tool"
+    class="form-select"
+>
+    <option value="">
+        Select tool
+    </option>
+
+    {% for item in tools %}
+        <option value="{{ item.name }}">
+            {{ item.name }}
+        </option>
+    {% endfor %}
+
+</select>
 
                     </div>
 
@@ -772,11 +921,33 @@ LEAFLET
                             Color
                         </label>
 
-                        <input
-                            type="text"
-                            name="part_color"
-                            class="form-control"
-                        >
+                      <select
+    name="part_color"
+    class="form-select"
+>
+    <option value="">
+        Select color
+    </option>
+
+    {% for parent_color in colors if not parent_color.parent %}
+
+        <optgroup label="{{ parent_color.name }}">
+
+            <option value="{{ parent_color.name }}">
+                {{ parent_color.name }}
+            </option>
+
+            {% for shade in parent_color.shades %}
+                <option value="{{ shade.name }}">
+                    {{ shade.name }}
+                </option>
+            {% endfor %}
+
+        </optgroup>
+
+    {% endfor %}
+</select>
+</select>
 
                     </div>
 
@@ -787,12 +958,20 @@ LEAFLET
                             Pattern
                         </label>
 
-                        <input
-                            type="text"
-                            name="part_pattern"
-                            class="form-control"
-                        >
+                       <select
+    name="part_pattern"
+    class="form-select"
+>
+    <option value="">
+        Select pattern
+    </option>
 
+    {% for item in patterns %}
+        <option value="{{ item.name }}">
+            {{ item.name }}
+        </option>
+    {% endfor %}
+</select>
                     </div>
 
                 </div>
@@ -989,6 +1168,50 @@ LEAFLET
         "click",
         addMeasurement
     );
+    function setupAddNewSelect(selectId, containerId) {
+
+    const select = document.getElementById(selectId);
+    const container = document.getElementById(containerId);
+
+    if (!select || !container) {
+        console.log(
+            "Add New element not found:",
+            selectId,
+            containerId
+        );
+        return;
+    }
+
+    select.addEventListener("change", function () {
+
+        if (this.value === "__add_new__") {
+
+            container.style.display = "block";
+
+        } else {
+
+            container.style.display = "none";
+
+        }
+
+    });
+}
+
+
+setupAddNewSelect(
+    "craft_type",
+    "craft_type_new_container"
+);
+
+setupAddNewSelect(
+    "material",
+    "material_new_container"
+);
+
+setupAddNewSelect(
+    "pattern",
+    "pattern_new_container"
+);
 
 </script>
 
