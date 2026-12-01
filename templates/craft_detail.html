@@ -7,7 +7,7 @@
 
 {% block content %}
 
-<!-- Leaflet -->
+<!-- Leaflet CSS -->
 <link
     rel="stylesheet"
     href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
@@ -45,6 +45,7 @@
         height: 350px;
         width: 100%;
         border-radius: 12px;
+        margin-bottom: 20px;
     }
 
     .tag-badge {
@@ -200,7 +201,6 @@
                 <h3 class="mb-3">
                     Craft Components
                 </h3>
-
 
                 <div class="row g-3">
 
@@ -384,7 +384,7 @@
         <!-- MAP -->
         <!-- ================================================= -->
 
-        {% if craft.latitude and craft.longitude %}
+        {% if craft.latitude is not none and craft.longitude is not none %}
 
             <div class="craft-section">
 
@@ -403,7 +403,6 @@
         {% endif %}
 
     </div>
-
 
 
     <!-- ================================================= -->
@@ -644,9 +643,8 @@
 </div>
 
 
-
 <!-- ================================================= -->
-<!-- LEAFLET -->
+<!-- LEAFLET JS -->
 <!-- ================================================= -->
 
 <script
@@ -675,18 +673,20 @@
     // MAP
     // =====================================================
 
-    {% if craft.latitude and craft.longitude %}
+    {% if craft.latitude is not none and craft.longitude is not none %}
+
+        const latitude = {{ craft.latitude }};
+        const longitude = {{ craft.longitude }};
 
         const craftMap = L.map(
             "craft-map"
         ).setView(
             [
-                {{ craft.latitude }},
-                {{ craft.longitude }}
+                latitude,
+                longitude
             ],
             8
         );
-
 
         L.tileLayer(
             "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
@@ -699,11 +699,10 @@
             craftMap
         );
 
-
         L.marker(
             [
-                {{ craft.latitude }},
-                {{ craft.longitude }}
+                latitude,
+                longitude
             ]
         )
         .addTo(
@@ -711,7 +710,8 @@
         )
         .bindPopup(
             {{ craft.name | tojson }}
-        );
+        )
+        .openPopup();
 
     {% endif %}
 
