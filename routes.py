@@ -1,3 +1,5 @@
+import os
+
 from flask import (
     Blueprint,
     render_template,
@@ -724,3 +726,25 @@ def craft_detail(craft_id):
         pattern_definitions=pattern_definitions,
         color_definitions=color_definitions
     )
+
+# =========================================================
+# TEMPORARY PRODUCTION VOCABULARY SEED
+# =========================================================
+
+@bp.route("/admin/seed-vocabulary")
+def seed_vocabulary_route():
+
+    token = request.args.get("token")
+
+    expected_token = os.environ.get(
+        "SEED_TOKEN"
+    )
+
+    if not expected_token or token != expected_token:
+        return "Unauthorized", 401
+
+    from seed_vocabulary import seed_vocabularies
+
+    seed_vocabularies()
+
+    return "Controlled vocabulary seeded successfully.", 200
