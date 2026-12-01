@@ -727,3 +727,25 @@ def craft_detail(craft_id):
         color_definitions=color_definitions
     )
 
+@bp.route("/delete_craft/<int:craft_id>", methods=["POST"])
+def delete_craft(craft_id):
+
+    user_id = session.get("user_id")
+
+    if user_id is None:
+        return redirect(url_for("main.login"))
+
+    craft = db.session.get(
+        Craft,
+        craft_id
+    )
+
+    if craft is None:
+        return "Craft not found.", 404
+
+    db.session.delete(craft)
+    db.session.commit()
+
+    return redirect(
+        url_for("main.crafts")
+    )
