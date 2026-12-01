@@ -806,26 +806,20 @@ LEAFLET
                 </div>
 
 
-                <div class="mb-3">
+             <div class="col-md-6 mb-3">
 
-                    <label class="form-label">
-                        Part Name
-                    </label>
+    <label class="form-label">
+        Part Name
+    </label>
 
-                  <select
-    name="part_material"
-    class="form-select"
->
-    <option value="">
-        Select material
-    </option>
+    <input
+        type="text"
+        name="part_name"
+        class="form-control"
+        placeholder="e.g. Central Mask"
+    >
 
-    {% for item in materials %}
-        <option value="{{ item.name }}">
-            {{ item.name }}
-        </option>
-    {% endfor %}
-</select>
+</div>
 
                 </div>
 
@@ -844,23 +838,28 @@ LEAFLET
                 </div>
 
 
-                <div class="row">
+             <div class="col-md-6 mb-3">
 
-                    <div class="col-md-6 mb-3">
+    <label class="form-label">
+        Material
+    </label>
 
-                        <label class="form-label">
-                            Material
-                        </label>
+    <select
+        name="part_material"
+        class="form-select"
+    >
+        <option value="">
+            Select material
+        </option>
 
-                        <input
-                            type="text"
-                            name="part_material"
-                            class="form-control"
-                        >
+        {% for item in materials %}
+            <option value="{{ item.name }}">
+                {{ item.name }}
+            </option>
+        {% endfor %}
+    </select>
 
-                    </div>
-
-
+</div>
                    <div class="col-md-6 mb-3">
 
     <label class="form-label">
