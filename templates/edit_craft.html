@@ -1,0 +1,1169 @@
+{% extends "base.html" %}
+
+{% block title %}
+Edit Craft - Indigenous Crafts
+{% endblock %}
+
+{% block content %}
+
+<div class="form-container">
+
+    <h1 class="page-title">Edit Craft</h1>
+
+    <form method="POST">
+
+        <!-- =====================================================
+        BASIC INFORMATION
+        ====================================================== -->
+
+        <div class="mb-3">
+            <label class="form-label">
+                Craft Name
+            </label>
+
+            <input
+                type="text"
+                name="name"
+                class="form-control"
+                value="{{ craft.name }}"
+                required
+            >
+        </div>
+
+
+        <!-- =====================================================
+        CRAFT TYPE
+        ====================================================== -->
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Craft Type
+            </label>
+
+            <select
+                name="craft_type"
+                id="craft_type"
+                class="form-select"
+                required
+            >
+
+                {% for item in craft_types %}
+
+                    <option
+                        value="{{ item.name }}"
+                        {% if item.name == craft.craft_type %}
+                            selected
+                        {% endif %}
+                    >
+                        {{ item.name }}
+                    </option>
+
+                {% endfor %}
+
+                <option value="__add_new__">
+                    + Add New
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <div
+            id="craft_type_new_container"
+            class="mb-3"
+            style="display: none;"
+        >
+
+            <label class="form-label">
+                New Craft Type
+            </label>
+
+            <input
+                type="text"
+                id="craft_type_new"
+                name="craft_type_new"
+                class="form-control mb-2"
+                placeholder="Enter new craft type"
+            >
+
+            <label class="form-label">
+                Definition
+            </label>
+
+            <textarea
+                id="craft_type_definition"
+                name="craft_type_definition"
+                class="form-control"
+                rows="2"
+                placeholder="Enter a short definition"
+            ></textarea>
+
+        </div>
+
+
+        <!-- =====================================================
+        CULTURE
+        ====================================================== -->
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Culture / Community
+            </label>
+
+            <input
+                type="text"
+                name="culture"
+                class="form-control"
+                value="{{ craft.culture or '' }}"
+                placeholder="e.g. Māori, Diné, Ainu"
+            >
+
+        </div>
+
+
+        <!-- =====================================================
+        LOCATION
+        ====================================================== -->
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Location
+            </label>
+
+            <div class="input-group">
+
+                <input
+                    type="text"
+                    id="location"
+                    name="location"
+                    class="form-control"
+                    value="{{ craft.location }}"
+                    required
+                >
+
+                <button
+                    type="button"
+                    id="search-location-btn"
+                    class="btn btn-outline-dark"
+                >
+                    Search on Map
+                </button>
+
+            </div>
+
+            <small class="text-muted">
+                Enter a place name and search for it on the map.
+            </small>
+
+        </div>
+
+
+        <div class="mb-4">
+
+            <label class="form-label">
+                Select Location on Map
+            </label>
+
+            <div
+                id="location-map"
+                style="height: 350px; border-radius: 12px;"
+            ></div>
+
+            <small class="text-muted">
+                You can also click on the map to adjust the selected location.
+            </small>
+
+        </div>
+
+
+        <div class="row">
+
+            <div class="col-md-6 mb-3">
+
+                <label class="form-label">
+                    Latitude
+                </label>
+
+                <input
+                    type="number"
+                    step="any"
+                    id="latitude"
+                    name="latitude"
+                    class="form-control"
+                    value="{{ craft.latitude if craft.latitude is not none else '' }}"
+                    readonly
+                >
+
+            </div>
+
+
+            <div class="col-md-6 mb-3">
+
+                <label class="form-label">
+                    Longitude
+                </label>
+
+                <input
+                    type="number"
+                    step="any"
+                    id="longitude"
+                    name="longitude"
+                    class="form-control"
+                    value="{{ craft.longitude if craft.longitude is not none else '' }}"
+                    readonly
+                >
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================================
+        IMAGE
+        ====================================================== -->
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Image URL
+            </label>
+
+            <input
+                type="url"
+                name="image_url"
+                class="form-control"
+                value="{% if craft.images %}{{ craft.images[0].image_path }}{% endif %}"
+                placeholder="https://..."
+            >
+
+        </div>
+
+
+        <!-- =====================================================
+        DESCRIPTION
+        ====================================================== -->
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Description
+            </label>
+
+            <textarea
+                name="description"
+                class="form-control"
+                rows="3"
+            >{{ craft.description or '' }}</textarea>
+
+        </div>
+
+
+        <!-- =====================================================
+        MATERIAL
+        ====================================================== -->
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Material
+            </label>
+
+            <select
+                name="material"
+                id="material"
+                class="form-select"
+            >
+
+                <option value="">
+                    Select material
+                </option>
+
+                {% for item in materials %}
+
+                    <option
+                        value="{{ item.name }}"
+                        {% if item.name == craft.material %}
+                            selected
+                        {% endif %}
+                    >
+                        {{ item.name }}
+                    </option>
+
+                {% endfor %}
+
+                <option value="__add_new__">
+                    + Add New Material
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <div
+            id="material_new_container"
+            class="mb-3"
+            style="display: none;"
+        >
+
+            <label class="form-label">
+                New Material
+            </label>
+
+            <input
+                type="text"
+                id="material_new"
+                name="material_new"
+                class="form-control mb-2"
+                placeholder="Enter new material"
+            >
+
+            <label class="form-label">
+                Definition
+            </label>
+
+            <textarea
+                id="material_definition"
+                name="material_definition"
+                class="form-control"
+                rows="2"
+                placeholder="Enter a short definition"
+            ></textarea>
+
+        </div>
+
+
+        <!-- =====================================================
+        PRODUCTION METHOD
+        ====================================================== -->
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Production Method
+            </label>
+
+            <textarea
+                name="production_method"
+                class="form-control"
+                rows="2"
+            >{{ craft.production_method or '' }}</textarea>
+
+        </div>
+
+
+        <!-- =====================================================
+        PATTERN
+        ====================================================== -->
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Pattern
+            </label>
+
+            <select
+                name="pattern"
+                id="pattern"
+                class="form-select"
+            >
+
+                <option value="">
+                    Select pattern
+                </option>
+
+                {% for item in patterns %}
+
+                    <option
+                        value="{{ item.name }}"
+                        {% if item.name == craft.pattern %}
+                            selected
+                        {% endif %}
+                    >
+                        {{ item.name }}
+                    </option>
+
+                {% endfor %}
+
+                <option value="__add_new__">
+                    + Add New Pattern
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <div
+            id="pattern_new_container"
+            class="mb-3"
+            style="display: none;"
+        >
+
+            <label class="form-label">
+                New Pattern
+            </label>
+
+            <input
+                type="text"
+                id="pattern_new"
+                name="pattern_new"
+                class="form-control mb-2"
+                placeholder="Enter new pattern"
+            >
+
+            <label class="form-label">
+                Definition
+            </label>
+
+            <textarea
+                id="pattern_definition"
+                name="pattern_definition"
+                class="form-control"
+                rows="2"
+                placeholder="Enter a short definition"
+            ></textarea>
+
+        </div>
+
+
+        <!-- =====================================================
+        STORY
+        ====================================================== -->
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Story / Background
+            </label>
+
+            <textarea
+                name="story"
+                class="form-control"
+                rows="4"
+                placeholder="Tell the historical, personal or real-life story behind this craft."
+            >{{ craft.story or '' }}</textarea>
+
+            <small class="text-muted">
+                Describe the history, real-life context, tradition or story connected to the craft.
+            </small>
+
+        </div>
+
+
+        <!-- =====================================================
+        CULTURAL INFORMATION
+        ====================================================== -->
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Cultural Information
+            </label>
+
+            <textarea
+                name="cultural_information"
+                class="form-control"
+                rows="3"
+            >{{ craft.cultural_information or '' }}</textarea>
+
+        </div>
+
+
+        <!-- =====================================================
+        DISTINGUISHED FEATURES
+        ====================================================== -->
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Distinguished Features
+            </label>
+
+            <textarea
+                name="distinguished_features"
+                class="form-control"
+                rows="3"
+            >{{ craft.distinguished_features or '' }}</textarea>
+
+        </div>
+
+
+        <!-- =====================================================
+        TAGS
+        ====================================================== -->
+
+        <hr class="my-4">
+
+        <h4>
+            Tags
+        </h4>
+
+        <p class="text-muted">
+            Add keywords that help describe and find this craft.
+        </p>
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Tags
+            </label>
+
+            <input
+                type="text"
+                name="tags"
+                class="form-control"
+                value="{{ craft.tags | map(attribute='name') | join(', ') }}"
+                placeholder="e.g. weaving, wool, geometric, basketry"
+            >
+
+            <small class="text-muted">
+                Separate tags with commas.
+            </small>
+
+        </div>
+
+
+        <!-- =====================================================
+        MEASUREMENTS
+        ====================================================== -->
+
+        <hr class="my-4">
+
+        <div
+            class="d-flex justify-content-between align-items-center mb-3"
+        >
+
+            <div>
+
+                <h4 class="mb-1">
+                    Measurements
+                </h4>
+
+                <p class="text-muted mb-0">
+                    Add one or more measurements for the craft.
+                </p>
+
+            </div>
+
+            <button
+                type="button"
+                id="add-measurement-btn"
+                class="btn btn-outline-dark"
+            >
+                + Add Measurement
+            </button>
+
+        </div>
+
+
+        <div id="measurements-container">
+
+            {% for measurement in craft.measurements %}
+
+                <div class="card shadow-sm border-0 mb-3 measurement-card">
+
+                    <div class="card-body">
+
+                        <div
+                            class="d-flex justify-content-between align-items-center mb-3"
+                        >
+
+                            <h6 class="mb-0">
+                                Measurement
+                            </h6>
+
+                            <button
+                                type="button"
+                                class="btn btn-sm btn-outline-danger remove-measurement"
+                            >
+                                Remove
+                            </button>
+
+                        </div>
+
+
+                        <div class="row">
+
+                            <div class="col-md-5 mb-3">
+
+                                <label class="form-label">
+                                    Measurement Name
+                                </label>
+
+                                <input
+                                    type="text"
+                                    name="measurement_name"
+                                    class="form-control"
+                                    value="{{ measurement.name }}"
+                                >
+
+                            </div>
+
+
+                            <div class="col-md-4 mb-3">
+
+                                <label class="form-label">
+                                    Value
+                                </label>
+
+                                <input
+                                    type="number"
+                                    step="any"
+                                    name="measurement_value"
+                                    class="form-control"
+                                    value="{{ measurement.value }}"
+                                >
+
+                            </div>
+
+
+                            <div class="col-md-3 mb-3">
+
+                                <label class="form-label">
+                                    Unit
+                                </label>
+
+                                <select
+                                    name="measurement_unit"
+                                    class="form-select"
+                                >
+
+                                    {% for unit in ["cm", "mm", "m", "inch", "g", "kg"] %}
+
+                                        <option
+                                            value="{{ unit }}"
+                                            {% if measurement.unit == unit %}
+                                                selected
+                                            {% endif %}
+                                        >
+                                            {{ unit }}
+                                        </option>
+
+                                    {% endfor %}
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- =====================================================
+        SAVE
+        ====================================================== -->
+
+        <div class="mt-4 d-flex gap-2">
+
+            <button
+                type="submit"
+                class="btn btn-dark"
+            >
+                Save Changes
+            </button>
+
+            <a
+                href="{{ url_for('main.craft_detail', craft_id=craft.id) }}"
+                class="btn btn-outline-secondary"
+            >
+                Cancel
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+
+<!-- =====================================================
+LEAFLET
+====================================================== -->
+
+<link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+/>
+
+<script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+</script>
+
+
+<script>
+
+    // =====================================================
+    // LOCATION MAP
+    // =====================================================
+
+    const initialLatitude =
+        {{ craft.latitude if craft.latitude is not none else 20 }};
+
+    const initialLongitude =
+        {{ craft.longitude if craft.longitude is not none else 0 }};
+
+    const initialZoom =
+        {% if craft.latitude is not none and craft.longitude is not none %}
+            8
+        {% else %}
+            2
+        {% endif %};
+
+
+    const map = L.map(
+        "location-map"
+    ).setView(
+        [
+            initialLatitude,
+            initialLongitude
+        ],
+        initialZoom
+    );
+
+
+    L.tileLayer(
+        "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+        {
+            attribution:
+                "&copy; OpenStreetMap contributors"
+        }
+    ).addTo(map);
+
+
+    let marker = null;
+
+
+    function setMapLocation(
+        latitude,
+        longitude,
+        zoom = 10
+    ) {
+
+        document
+            .getElementById("latitude")
+            .value =
+            latitude.toFixed(6);
+
+        document
+            .getElementById("longitude")
+            .value =
+            longitude.toFixed(6);
+
+
+        if (marker) {
+
+            map.removeLayer(
+                marker
+            );
+
+        }
+
+
+        marker = L.marker(
+            [
+                latitude,
+                longitude
+            ]
+        ).addTo(map);
+
+
+        map.setView(
+            [
+                latitude,
+                longitude
+            ],
+            zoom
+        );
+
+    }
+
+
+    // Existing location
+
+    {% if craft.latitude is not none and craft.longitude is not none %}
+
+        setMapLocation(
+            {{ craft.latitude }},
+            {{ craft.longitude }},
+            8
+        );
+
+    {% endif %}
+
+
+    // Click on map
+
+    map.on(
+        "click",
+        function(event) {
+
+            setMapLocation(
+                event.latlng.lat,
+                event.latlng.lng,
+                map.getZoom()
+            );
+
+        }
+    );
+
+
+    // =====================================================
+    // LOCATION SEARCH
+    // =====================================================
+
+    const searchLocationButton =
+        document.getElementById(
+            "search-location-btn"
+        );
+
+
+    searchLocationButton.addEventListener(
+        "click",
+        async function() {
+
+            const locationInput =
+                document.getElementById(
+                    "location"
+                );
+
+            const query =
+                locationInput.value.trim();
+
+
+            if (!query) {
+
+                alert(
+                    "Please enter a location first."
+                );
+
+                return;
+
+            }
+
+
+            searchLocationButton.disabled = true;
+
+            searchLocationButton.textContent =
+                "Searching...";
+
+
+            try {
+
+                const response =
+                    await fetch(
+                        "https://nominatim.openstreetmap.org/search" +
+                        "?format=json" +
+                        "&limit=1" +
+                        "&q=" +
+                        encodeURIComponent(query)
+                    );
+
+
+                const results =
+                    await response.json();
+
+
+                if (results.length === 0) {
+
+                    alert(
+                        "Location could not be found."
+                    );
+
+                    return;
+
+                }
+
+
+                const latitude =
+                    parseFloat(
+                        results[0].lat
+                    );
+
+
+                const longitude =
+                    parseFloat(
+                        results[0].lon
+                    );
+
+
+                setMapLocation(
+                    latitude,
+                    longitude,
+                    10
+                );
+
+            }
+            catch (error) {
+
+                console.error(error);
+
+                alert(
+                    "An error occurred while searching for the location."
+                );
+
+            }
+            finally {
+
+                searchLocationButton.disabled =
+                    false;
+
+                searchLocationButton.textContent =
+                    "Search on Map";
+
+            }
+
+        }
+    );
+
+
+    // =====================================================
+    // MEASUREMENTS
+    // =====================================================
+
+    const measurementsContainer =
+        document.getElementById(
+            "measurements-container"
+        );
+
+
+    const addMeasurementButton =
+        document.getElementById(
+            "add-measurement-btn"
+        );
+
+
+    let measurementCounter =
+        measurementsContainer.children.length;
+
+
+    function attachRemoveMeasurement(button) {
+
+        button.addEventListener(
+            "click",
+            function() {
+
+                button
+                    .closest(".measurement-card")
+                    .remove();
+
+            }
+        );
+
+    }
+
+
+    document
+        .querySelectorAll(
+            ".remove-measurement"
+        )
+        .forEach(
+            attachRemoveMeasurement
+        );
+
+
+    function addMeasurement() {
+
+        measurementCounter++;
+
+
+        const measurement =
+            document.createElement(
+                "div"
+            );
+
+
+        measurement.className =
+            "card shadow-sm border-0 mb-3 measurement-card";
+
+
+        measurement.innerHTML = `
+
+            <div class="card-body">
+
+                <div
+                    class="d-flex justify-content-between align-items-center mb-3"
+                >
+
+                    <h6 class="mb-0">
+                        Measurement ${measurementCounter}
+                    </h6>
+
+                    <button
+                        type="button"
+                        class="btn btn-sm btn-outline-danger remove-measurement"
+                    >
+                        Remove
+                    </button>
+
+                </div>
+
+
+                <div class="row">
+
+                    <div class="col-md-5 mb-3">
+
+                        <label class="form-label">
+                            Measurement Name
+                        </label>
+
+                        <input
+                            type="text"
+                            name="measurement_name"
+                            class="form-control"
+                            placeholder="e.g. Width, Height, Diameter, Weight"
+                        >
+
+                    </div>
+
+
+                    <div class="col-md-4 mb-3">
+
+                        <label class="form-label">
+                            Value
+                        </label>
+
+                        <input
+                            type="number"
+                            step="any"
+                            name="measurement_value"
+                            class="form-control"
+                        >
+
+                    </div>
+
+
+                    <div class="col-md-3 mb-3">
+
+                        <label class="form-label">
+                            Unit
+                        </label>
+
+                        <select
+                            name="measurement_unit"
+                            class="form-select"
+                        >
+
+                            <option value="cm">cm</option>
+                            <option value="mm">mm</option>
+                            <option value="m">m</option>
+                            <option value="inch">inch</option>
+                            <option value="g">g</option>
+                            <option value="kg">kg</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        `;
+
+
+        const removeButton =
+            measurement.querySelector(
+                ".remove-measurement"
+            );
+
+
+        attachRemoveMeasurement(
+            removeButton
+        );
+
+
+        measurementsContainer.appendChild(
+            measurement
+        );
+
+    }
+
+
+    addMeasurementButton.addEventListener(
+        "click",
+        addMeasurement
+    );
+
+
+    // =====================================================
+    // ADD NEW CONTROLLED VOCABULARY
+    // =====================================================
+
+    function setupAddNewSelect(
+        selectId,
+        containerId
+    ) {
+
+        const select =
+            document.getElementById(
+                selectId
+            );
+
+        const container =
+            document.getElementById(
+                containerId
+            );
+
+
+        if (!select || !container) {
+
+            return;
+
+        }
+
+
+        select.addEventListener(
+            "change",
+            function() {
+
+                if (
+                    this.value === "__add_new__"
+                ) {
+
+                    container.style.display =
+                        "block";
+
+                }
+                else {
+
+                    container.style.display =
+                        "none";
+
+                }
+
+            }
+        );
+
+    }
+
+
+    setupAddNewSelect(
+        "craft_type",
+        "craft_type_new_container"
+    );
+
+    setupAddNewSelect(
+        "material",
+        "material_new_container"
+    );
+
+    setupAddNewSelect(
+        "pattern",
+        "pattern_new_container"
+    );
+
+</script>
+
+{% endblock %}

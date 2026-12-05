@@ -634,6 +634,321 @@ def create_craft():
             Color.name
         ).all()
     )
+@bp.route("/craft/<int:craft_id>/edit", methods=["GET", "POST"])
+def edit_craft(craft_id):
+
+    # --------------------------------------------------
+    # AUTHENTICATION
+    # --------------------------------------------------
+
+    user_id = session.get("user_id")
+
+    if user_id is None:
+        return redirect(url_for("main.login"))
+
+    craft = db.session.get(Craft, craft_id)
+
+    if craft is None:
+        return "Craft not found.", 404
+
+    # Only the contributor can edit the craft
+    if craft.user_id != user_id:
+        return "You are not allowed to edit this craft.", 403
+
+
+    # --------------------------------------------------
+    # POST - SAVE CHANGES
+    # --------------------------------------------------
+
+    if request.method == "POST":
+
+        craft.name = request.form["name"]
+        craft.location = request.form["location"]
+
+        craft.culture = request.form.get("culture")
+        craft.description = request.form.get("description")
+        craft.production_method = request.form.get("production_method")
+        craft.story = request.form.get("story")
+        craft.cultural_information = request.form.get(
+            "cultural_information"
+        )
+        craft.distinguished_features = request.form.get(
+            "distinguished_features"
+        )
+
+        latitude = request.form.get("latitude")
+        longitude = request.form.get("longitude")
+
+        craft.latitude = (
+            float(latitude)
+            if latitude
+            else None
+        )
+
+        craft.longitude = (
+            float(longitude)
+            if longitude
+            else None
+        )
+
+
+        # =================================================
+        # CRAFT TYPE
+        # =================================================
+
+        craft_type = request.form.get("craft_type")
+
+        if craft_type == "__add_new__":
+
+            new_name = request.form.get("craft_type_new")
+            new_definition = request.form.get(
+                "craft_type_definition"
+            )
+
+            if new_name:
+
+                new_name = new_name.strip()
+
+                existing = CraftType.query.filter_by(
+                    name=new_name
+                ).first()
+
+                if existing is None:
+
+                    db.session.add(
+                        CraftType(
+                            name=new_name,
+                            definition=new_definition
+                        )
+                    )
+
+                craft_type = new_name
+
+        craft.craft_type = craft_type
+
+
+        # =================================================
+        # MATERIAL
+        # =================================================
+
+        material = request.form.get("material")
+
+        if material == "__add_new__":
+
+            new_name = request.form.get("material_new")
+            new_definition = request.form.get(
+                "material_definition"
+            )
+
+            if new_name:
+
+                new_name = new_name.strip()
+
+                existing = Material.query.filter_by(
+                    name=new_name
+                ).first()
+
+                if existing is None:
+
+                    db.session.add(
+                        Material(
+                            name=new_name,
+                            definition=new_definition
+                        )
+                    )
+
+                material = new_name
+
+        craft.material = material
+
+
+        # =================================================
+        # PATTERN
+        # =================================================
+
+        pattern = request.form.get("pattern")
+
+        if pattern == "__add_new__":
+
+            new_name = request.form.get("pattern_new")
+            new_definition = request.form.get(
+                "pattern_definition"
+            )
+
+            if new_name:
+
+                new_name = new_name.strip()
+
+                existing = Pattern.query.filter_by(
+                    name=new_name
+                ).first()
+
+                if existing is None:
+
+                    db.session.add(
+                        Pattern(
+                            name=new_name,
+                            definition=new_definition
+                        )
+                    )
+
+                pattern = new_name
+
+        craft.pattern = pattern
+
+
+        # =================================================
+        # TAGS
+        # =================================================
+
+        tags_input = request.form.get("tags", "")
+
+        craft.tags.clear()
+
+        tag_names = [
+            tag.strip().lower()
+            for tag in tags_input.split(",")
+            if tag.strip()
+        ]
+
+        for tag_name in tag_names:
+
+            tag = Tag.query.filter_by(
+                name=tag_name
+            ).first()
+
+            if tag is None:
+
+                tag = Tag(name=tag_name)
+
+                db.session.add(tag)
+
+            craft.tags.append(tag)
+
+
+        # =================================================
+        # MEASUREMENTS
+        # =================================================
+
+        Measurement.query.filter_by(
+            craft_id=craft.id
+        ).delete()
+
+        measurement_names = request.form.getlist(
+            "measurement_name"
+        )
+
+        measurement_values = request.form.getlist(
+            "measurement_value"
+        )
+
+        measurement_units = request.form.getlist(
+            "measurement_unit"
+        )
+
+        for index, measurement_name in enumerate(
+            measurement_names
+        ):
+
+            if not measurement_name.strip():
+                continue
+
+            if (
+                index >= len(measurement_values)
+                or not measurement_values[index]
+            ):
+                continue
+
+            db.session.add(
+                Measurement(
+                    name=measurement_name.strip(),
+                    value=float(
+                        measurement_values[index]
+                    ),
+                    unit=(
+                        measurement_units[index]
+                        if index < len(measurement_units)
+                        else "cm"
+                    ),
+                    craft_id=craft.id
+                )
+            )
+
+
+        # =================================================
+        # CURRENT SINGLE IMAGE
+        # Multiple image support will be added separately.
+        # =================================================
+
+        image_url = request.form.get("image_url")
+
+        if craft.images:
+
+            if image_url:
+                craft.images[0].image_path = image_url
+
+            else:
+                db.session.delete(
+                    craft.images[0]
+                )
+
+        elif image_url:
+
+            db.session.add(
+                CraftImage(
+                    image_path=image_url,
+                    craft_id=craft.id
+                )
+            )
+
+
+        # =================================================
+        # SAVE
+        # =================================================
+
+        db.session.commit()
+
+        return redirect(
+            url_for(
+                "main.craft_detail",
+                craft_id=craft.id
+            )
+        )
+
+
+    # --------------------------------------------------
+    # GET
+    # --------------------------------------------------
+
+    return render_template(
+        "edit_craft.html",
+
+        craft=craft,
+
+        craft_types=CraftType.query.order_by(
+            CraftType.name
+        ).all(),
+
+        materials=Material.query.order_by(
+            Material.name
+        ).all(),
+
+        techniques=Technique.query.order_by(
+            Technique.name
+        ).all(),
+
+        tools=Tool.query.order_by(
+            Tool.name
+        ).all(),
+
+        patterns=Pattern.query.order_by(
+            Pattern.name
+        ).all(),
+
+        colors=Color.query.order_by(
+            Color.name
+        ).all()
+    )
 
 
 # =========================================================
@@ -726,26 +1041,23 @@ def craft_detail(craft_id):
         pattern_definitions=pattern_definitions,
         color_definitions=color_definitions
     )
-
-@bp.route("/delete_craft/<int:craft_id>", methods=["POST"])
+@bp.route("/craft/<int:craft_id>/delete", methods=["POST"])
 def delete_craft(craft_id):
-
     user_id = session.get("user_id")
 
     if user_id is None:
         return redirect(url_for("main.login"))
 
-    craft = db.session.get(
-        Craft,
-        craft_id
-    )
+    craft = db.session.get(Craft, craft_id)
 
     if craft is None:
         return "Craft not found.", 404
 
+    # Only the contributor can delete the craft
+    if craft.user_id != user_id:
+        return "You are not allowed to delete this craft.", 403
+
     db.session.delete(craft)
     db.session.commit()
 
-    return redirect(
-        url_for("main.crafts")
-    )
+    return redirect(url_for("main.crafts"))

@@ -405,34 +405,49 @@
     </div>
 
 
-    <!-- ================================================= -->
-    <!-- RIGHT COLUMN -->
-    <!-- ================================================= -->
+<!-- ================================================= -->
+<!-- RIGHT COLUMN -->
+<!-- ================================================= -->
 
-    <div class="col-lg-4">
+<div class="col-lg-4">
 
-        <div class="card craft-details-card">
+    <div class="card craft-details-card">
 
-            <div class="card-body">
+        <div class="card-body">
 
-                <h4 class="card-title mb-4">
-                    Craft Details
-                </h4>
+            <h4 class="card-title mb-4">
+                Craft Details
+            </h4>
 
-                <form
-    method="POST"
-    action="{{ url_for('main.delete_craft', craft_id=craft.id) }}"
-    onsubmit="return confirm('Are you sure you want to delete this craft?');"
->
-    <button
-        type="submit"
-        class="btn btn-danger w-100 mt-3"
-    >
-        Delete Craft
-    </button>
-</form>
+            {% if session.get("user_id") == craft.user_id %}
 
+                <hr>
 
+                <div class="d-flex gap-2">
+
+                    <a
+                        href="{{ url_for('main.edit_craft', craft_id=craft.id) }}"
+                        class="btn btn-outline-primary"
+                    >
+                        Edit Craft
+                    </a>
+
+                    <form
+                        method="POST"
+                        action="{{ url_for('main.delete_craft', craft_id=craft.id) }}"
+                        onsubmit="return confirm('Are you sure you want to delete this craft?');"
+                    >
+                        <button
+                            type="submit"
+                            class="btn btn-outline-danger"
+                        >
+                            Delete Craft
+                        </button>
+                    </form>
+
+                </div>
+
+            {% endif %}
                 <!-- CRAFT TYPE -->
 
                 {% if craft.craft_type %}
