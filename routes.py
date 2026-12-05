@@ -1197,3 +1197,26 @@ def delete_craft(craft_id):
     db.session.commit()
 
     return redirect(url_for("main.crafts"))
+
+@bp.route("/profile/<int:user_id>")
+def user_profile(user_id):
+
+    user = db.session.get(
+        User,
+        user_id
+    )
+
+    if user is None:
+        return "User not found.", 404
+
+    user_crafts = Craft.query.filter_by(
+        user_id=user.id
+    ).order_by(
+        Craft.id.desc()
+    ).all()
+
+    return render_template(
+        "user_profile.html",
+        profile_user=user,
+        crafts=user_crafts
+    )
