@@ -6,28 +6,74 @@ Crafts - Indigenous Crafts
 
 {% block content %}
 
-<h1 class="page-title">Explore Crafts</h1>
+<h1 class="page-title">
+    Explore Crafts
+</h1>
 
-<form method="GET" action="/crafts" class="row g-2 mb-4">
+
+<!-- =====================================================
+SEARCH
+====================================================== -->
+
+<form
+    method="GET"
+    action="{{ url_for('main.crafts') }}"
+    class="row g-2 mb-4"
+>
 
     <div class="col-md-9">
+
         <input
             type="text"
             name="q"
             class="form-control"
-            placeholder="Search crafts..."
+            placeholder="Search by craft, culture, material, location, pattern, tag or component..."
+            value="{{ search_query }}"
         >
+
     </div>
 
+
     <div class="col-md-3">
+
         <button
             type="submit"
-            class="btn btn-dark w-100">
+            class="btn btn-dark w-100"
+        >
             Search
         </button>
+
     </div>
 
 </form>
+
+
+<!-- =====================================================
+SEARCH INFORMATION
+====================================================== -->
+
+{% if search_query %}
+
+    <div class="mb-4">
+
+        <p class="text-muted mb-0">
+
+            Search results for:
+
+            <strong>
+                "{{ search_query }}"
+            </strong>
+
+        </p>
+
+    </div>
+
+{% endif %}
+
+
+<!-- =====================================================
+CRAFT RESULTS
+====================================================== -->
 
 {% if crafts %}
 
@@ -39,57 +85,165 @@ Crafts - Indigenous Crafts
 
         <div class="card craft-card shadow-sm h-100">
 
+
+            <!-- =================================================
+            IMAGE
+            ================================================== -->
+
             {% if craft.images %}
-            <img
-                src="{{ craft.images[0].image_path }}"
-                class="card-img-top"
-                alt="{{ craft.name }}"
-                style="height: 220px; object-fit: cover;"
-            >
+
+                <img
+                    src="{{ craft.images[0].image_path }}"
+                    class="card-img-top"
+                    alt="{{ craft.name }}"
+                    style="height: 220px; object-fit: cover;"
+                >
+
             {% else %}
-            <div
-                class="d-flex align-items-center justify-content-center bg-light text-muted"
-                style="height: 220px;"
-            >
-                No image available
-            </div>
+
+                <div
+                    class="d-flex align-items-center justify-content-center bg-light text-muted"
+                    style="height: 220px;"
+                >
+                    No image available
+                </div>
+
             {% endif %}
 
-            <div class="card-body">
+
+            <div class="card-body d-flex flex-column">
+
+
+                <!-- =================================================
+                CRAFT NAME
+                ================================================== -->
 
                 <h5 class="card-title">
                     {{ craft.name }}
                 </h5>
 
-                <p class="card-text">
-                    <strong>Type:</strong>
-                    {{ craft.craft_type }}
-                </p>
+
+                <!-- =================================================
+                BASIC INFORMATION
+                ================================================== -->
 
                 <p class="card-text">
-                    <strong>Location:</strong>
-                    {{ craft.location }}
+
+                    <strong>
+                        Type:
+                    </strong>
+
+                    {{ craft.craft_type }}
+
                 </p>
+
+
+                <p class="card-text">
+
+                    <strong>
+                        Location:
+                    </strong>
+
+                    {{ craft.location }}
+
+                </p>
+
 
                 {% if craft.culture %}
-                <p class="card-text">
-                    <strong>Culture:</strong>
-                    {{ craft.culture }}
-                </p>
+
+                    <p class="card-text">
+
+                        <strong>
+                            Culture:
+                        </strong>
+
+                        {{ craft.culture }}
+
+                    </p>
+
                 {% endif %}
+
 
                 {% if craft.material %}
-                <p class="card-text">
-                    <strong>Material:</strong>
-                    {{ craft.material }}
-                </p>
+
+                    <p class="card-text">
+
+                        <strong>
+                            Material:
+                        </strong>
+
+                        {{ craft.material }}
+
+                    </p>
+
                 {% endif %}
 
-                <a
-                    href="{{ url_for('main.craft_detail', craft_id=craft.id) }}"
-                    class="btn btn-outline-dark">
-                    View Details
-                </a>
+
+                <!-- =================================================
+                COMPONENT MATCH
+                ================================================== -->
+
+                {% if craft.id in component_matches %}
+
+                    <div
+                        class="alert alert-light border mt-2 mb-3"
+                    >
+
+                        {% for match in component_matches[craft.id] %}
+
+                            <div
+                                {% if not loop.last %}
+                                    class="mb-2"
+                                {% endif %}
+                            >
+
+                                <div>
+
+                                    <strong>
+                                        Match found in component:
+                                    </strong>
+
+                                    {{ match.part_name }}
+
+                                </div>
+
+
+                                {% for field in match.fields %}
+
+                                    <div class="small text-muted">
+
+                                        {{ field }}
+
+                                    </div>
+
+                                {% endfor %}
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% endif %}
+
+
+                <!-- =================================================
+                DETAILS BUTTON
+                ================================================== -->
+
+                <div class="mt-auto">
+
+                    <a
+                        href="{{ url_for(
+                            'main.craft_detail',
+                            craft_id=craft.id
+                        ) }}"
+                        class="btn btn-outline-dark"
+                    >
+                        View Details
+                    </a>
+
+                </div>
 
             </div>
 
@@ -101,10 +255,24 @@ Crafts - Indigenous Crafts
 
 </div>
 
+
 {% else %}
 
 <div class="alert alert-secondary">
-    No crafts found.
+
+    {% if search_query %}
+
+        No crafts found for
+        <strong>
+            "{{ search_query }}"
+        </strong>.
+
+    {% else %}
+
+        No crafts found.
+
+    {% endif %}
+
 </div>
 
 {% endif %}

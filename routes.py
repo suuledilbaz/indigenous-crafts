@@ -965,21 +965,157 @@ def crafts():
 
     query = Craft.query
 
+    # Stores component-match information
+    component_matches = {}
+
     if search_query:
+
+        search_pattern = f"%{search_query}%"
+
         query = query.filter(
-            Craft.name.ilike(
-                f"%{search_query}%"
+
+            db.or_(
+
+                # -------------------------------------------
+                # MAIN CRAFT FIELDS
+                # -------------------------------------------
+
+                Craft.name.ilike(search_pattern),
+
+                Craft.craft_type.ilike(search_pattern),
+
+                Craft.culture.ilike(search_pattern),
+
+                Craft.location.ilike(search_pattern),
+
+                Craft.material.ilike(search_pattern),
+
+                Craft.pattern.ilike(search_pattern),
+
+                Craft.production_method.ilike(
+                    search_pattern
+                ),
+
+                Craft.description.ilike(
+                    search_pattern
+                ),
+
+                # -------------------------------------------
+                # TAGS
+                # -------------------------------------------
+
+                Craft.tags.any(
+                    Tag.name.ilike(
+                        search_pattern
+                    )
+                ),
+
+                # -------------------------------------------
+                # CRAFT COMPONENTS
+                # -------------------------------------------
+
+                Craft.parts.any(
+                    db.or_(
+
+                        CraftPart.name.ilike(
+                            search_pattern
+                        ),
+
+                        CraftPart.description.ilike(
+                            search_pattern
+                        ),
+
+                        CraftPart.material.ilike(
+                            search_pattern
+                        ),
+
+                        CraftPart.technique.ilike(
+                            search_pattern
+                        ),
+
+                        CraftPart.tool.ilike(
+                            search_pattern
+                        ),
+
+                        CraftPart.color.ilike(
+                            search_pattern
+                        ),
+
+                        CraftPart.pattern.ilike(
+                            search_pattern
+                        )
+
+                    )
+                )
+
             )
+
         )
+
 
     all_crafts = query.order_by(
         Craft.id.desc()
     ).all()
 
+
+    # =====================================================
+    # FIND WHERE COMPONENT MATCH OCCURRED
+    # =====================================================
+
+    if search_query:
+
+        search_lower = search_query.lower()
+
+        for craft in all_crafts:
+
+            matches = []
+
+            for part in craft.parts:
+
+                matched_fields = []
+
+                fields = {
+                    "Name": part.name,
+                    "Material": part.material,
+                    "Technique": part.technique,
+                    "Tool": part.tool,
+                    "Color": part.color,
+                    "Pattern": part.pattern
+                }
+
+                for field_name, field_value in fields.items():
+
+                    if (
+                        field_value
+                        and search_lower
+                        in field_value.lower()
+                    ):
+
+                        matched_fields.append(
+                            f"{field_name}: {field_value}"
+                        )
+
+
+                if matched_fields:
+
+                    matches.append({
+                        "part_name": part.name,
+                        "fields": matched_fields
+                    })
+
+
+            if matches:
+
+                component_matches[
+                    craft.id
+                ] = matches
+
+
     return render_template(
         "crafts.html",
         crafts=all_crafts,
-        search_query=search_query
+        search_query=search_query,
+        component_matches=component_matches
     )
 
 # =========================================================
