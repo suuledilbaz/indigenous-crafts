@@ -46,6 +46,27 @@ user_follow= db.Table(
     )
 )
 
+# =========================================================
+# USER - CRAFT FOLLOW ASSOCIATION TABLE
+# =========================================================
+
+craft_follow = db.Table(
+    "craft_follow",
+
+    db.Column(
+        "user_id",
+        db.Integer,
+        db.ForeignKey("user.id"),
+        primary_key=True
+    ),
+
+    db.Column(
+        "craft_id",
+        db.Integer,
+        db.ForeignKey("craft.id"),
+        primary_key=True
+    )
+)
 class User(db.Model):
 
     id = db.Column(
@@ -71,7 +92,6 @@ class User(db.Model):
 
     followed_users = db.relationship(
     "User",
-
     secondary=user_follow,
 
     primaryjoin=(
@@ -87,6 +107,17 @@ class User(db.Model):
         lazy="dynamic"
     ),
 
+    lazy="dynamic"
+)
+ 
+    followed_crafts = db.relationship(
+       
+    "Craft",
+    secondary=craft_follow,
+    backref=db.backref(
+        "followers",
+        lazy="dynamic"
+    ),
     lazy="dynamic"
 )
 

@@ -515,6 +515,54 @@
 
                 {% endif %}
 
+                {% if session.get("user_id") %}
+
+    <div class="mb-3">
+
+        {% if is_following_craft %}
+
+            <form
+                method="POST"
+                action="{{ url_for(
+                    'main.unfollow_craft',
+                    craft_id=craft.id
+                ) }}"
+            >
+
+                <button
+                    type="submit"
+                    class="btn btn-outline-secondary"
+                >
+                    Unfollow Craft
+                </button>
+
+            </form>
+
+        {% else %}
+
+            <form
+                method="POST"
+                action="{{ url_for(
+                    'main.follow_craft',
+                    craft_id=craft.id
+                ) }}"
+            >
+
+                <button
+                    type="submit"
+                    class="btn btn-dark"
+                >
+                    Follow Craft
+                </button>
+
+            </form>
+
+        {% endif %}
+
+    </div>
+
+{% endif %}
+
 
                 <!-- LOCATION -->
 

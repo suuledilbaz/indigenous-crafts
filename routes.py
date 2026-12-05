@@ -1167,6 +1167,35 @@ def craft_detail(craft_id):
     }
 
 
+    # --------------------------------------------------
+    # FOLLOW CRAFT STATUS
+    # --------------------------------------------------
+
+    is_following_craft = False
+
+    user_id = session.get(
+        "user_id"
+    )
+
+    if user_id:
+
+        current_user = db.session.get(
+            User,
+            user_id
+        )
+
+        if current_user:
+
+            is_following_craft = (
+                current_user.followed_crafts
+                .filter(
+                    Craft.id == craft.id
+                )
+                .first()
+                is not None
+            )
+
+
     return render_template(
         "craft_detail.html",
         craft=craft,
@@ -1175,8 +1204,10 @@ def craft_detail(craft_id):
         technique_definitions=technique_definitions,
         tool_definitions=tool_definitions,
         pattern_definitions=pattern_definitions,
-        color_definitions=color_definitions
+        color_definitions=color_definitions,
+        is_following_craft=is_following_craft
     )
+
 @bp.route("/craft/<int:craft_id>/delete", methods=["POST"])
 def delete_craft(craft_id):
     user_id = session.get("user_id")
@@ -1198,6 +1229,10 @@ def delete_craft(craft_id):
 
     return redirect(url_for("main.crafts"))
 
+@bp.route(
+    "/profile/<int:user_id>",
+    methods=["GET", "POST"]
+)
 @bp.route(
     "/profile/<int:user_id>",
     methods=["GET", "POST"]
@@ -1272,82 +1307,108 @@ def user_profile(user_id):
     # USER CRAFTS
     # --------------------------------------------------
 
-    user_crafts = Craft.query.filter_by(
-        user_id=user.id
-    ).order_by(
-        Craft.id.desc()
-    ).all()
+    user_crafts = (
+        Craft.query
+        .filter_by(
+            user_id=user.id
+        )
+        .order_by(
+            Craft.id.desc()
+        )
+        .all()
+    )
+
+
+    # --------------------------------------------------
+    # FOLLOW STATUS
+    # --------------------------------------------------
+
+    is_following = False
+
+    if (
+        current_user
+        and current_user.id != user.id
+    ):
+
+        is_following = (
+            current_user.followed_users
+            .filter(
+                User.id == user.id
+            )
+            .first()
+            is not None
+        )
+
+
+    # --------------------------------------------------
+    # FOLLOWED USERS / THEIR CRAFTS / FOLLOWED CRAFTS
+    # --------------------------------------------------
 
     followed_users = []
-
     followed_user_crafts = []
+    followed_crafts = []
 
-    if current_user:
+
+    # Only show these sections on the user's own profile
+    if (
+        current_user
+        and current_user.id == user.id
+    ):
 
         followed_users = (
             current_user.followed_users
-            .order_by(User.email)
+            .order_by(
+                User.email
+            )
             .all()
-      )
+        )
+
 
         followed_user_ids = [
             followed_user.id
             for followed_user in followed_users
         ]
 
+
         if followed_user_ids:
 
             followed_user_crafts = (
-            Craft.query
-            .filter(
-                Craft.user_id.in_(
-                    followed_user_ids
+                Craft.query
+                .filter(
+                    Craft.user_id.in_(
+                        followed_user_ids
+                    )
                 )
+                .order_by(
+                    Craft.id.desc()
+                )
+                .all()
             )
+
+
+        followed_crafts = (
+            current_user.followed_crafts
             .order_by(
                 Craft.id.desc()
             )
             .all()
         )
 
-            
-# --------------------------------------------------
-# FOLLOWED USERS AND THEIR CRAFTS
-# --------------------------------------------------
 
-    followed_users = []
-    followed_user_crafts = []
+    # --------------------------------------------------
+    # RENDER
+    # --------------------------------------------------
 
-    if (
-    current_user
-    and current_user.id == user.id
-):
-
-        followed_users = (
-        current_user.followed_users
-        .order_by(User.email)
-        .all()
+    return render_template(
+        "user_profile.html",
+        profile_user=user,
+        crafts=user_crafts,
+        current_user=current_user,
+        is_following=is_following,
+        followed_users=followed_users,
+        followed_user_crafts=followed_user_crafts,
+        followed_crafts=followed_crafts
     )
-
-        followed_user_ids = [
-        followed_user.id
-        for followed_user in followed_users
-    ]
-
-        if followed_user_ids:
-
-            followed_user_crafts = (
-            Craft.query
-            .filter(
-                Craft.user_id.in_(
-                    followed_user_ids
-                )
-            )
-            .order_by(
-                Craft.id.desc()
-            )
-            .all()
-        )
 
     # --------------------------------------------------
     # FOLLOW STATUS
@@ -1381,7 +1442,8 @@ def user_profile(user_id):
         current_user=current_user,
         is_following=is_following,
         followed_users=followed_users,
-        followed_user_crafts=followed_user_crafts
+        followed_user_crafts=followed_user_crafts,
+        followed_crafts=followed_crafts
     )
 
 @bp.route(
@@ -1493,5 +1555,104 @@ def unfollow_user(user_id):
         url_for(
             "main.user_profile",
             user_id=user_id
+        )
+    )
+
+@bp.route(
+    "/craft/<int:craft_id>/follow",
+    methods=["POST"]
+)
+def follow_craft(craft_id):
+
+    user_id = session.get("user_id")
+
+    if user_id is None:
+        return redirect(
+            url_for("main.login")
+        )
+
+    current_user = db.session.get(
+        User,
+        user_id
+    )
+
+    craft = db.session.get(
+        Craft,
+        craft_id
+    )
+
+    if craft is None:
+        return "Craft not found.", 404
+
+    already_following = (
+        current_user.followed_crafts
+        .filter(
+            Craft.id == craft.id
+        )
+        .first()
+    )
+
+    if already_following is None:
+
+        current_user.followed_crafts.append(
+            craft
+        )
+
+        db.session.commit()
+
+    return redirect(
+        url_for(
+            "main.craft_detail",
+            craft_id=craft.id
+        )
+    )
+
+
+@bp.route(
+    "/craft/<int:craft_id>/unfollow",
+    methods=["POST"]
+)
+def unfollow_craft(craft_id):
+
+    user_id = session.get("user_id")
+
+    if user_id is None:
+        return redirect(
+            url_for("main.login")
+        )
+
+    current_user = db.session.get(
+        User,
+        user_id
+    )
+
+    craft = db.session.get(
+        Craft,
+        craft_id
+    )
+
+    if craft is None:
+        return "Craft not found.", 404
+
+    followed_craft = (
+        current_user.followed_crafts
+        .filter(
+            Craft.id == craft.id
+        )
+        .first()
+    )
+
+    if followed_craft is not None:
+
+        current_user.followed_crafts.remove(
+            craft
+        )
+
+        db.session.commit()
+
+    return redirect(
+        url_for(
+            "main.craft_detail",
+            craft_id=craft.id
         )
     )
