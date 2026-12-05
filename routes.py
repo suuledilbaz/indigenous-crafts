@@ -1198,8 +1198,15 @@ def delete_craft(craft_id):
 
     return redirect(url_for("main.crafts"))
 
-@bp.route("/profile/<int:user_id>")
+@bp.route(
+    "/profile/<int:user_id>",
+    methods=["GET", "POST"]
+)
 def user_profile(user_id):
+
+    # --------------------------------------------------
+    # PROFILE USER
+    # --------------------------------------------------
 
     user = db.session.get(
         User,
@@ -1209,14 +1216,210 @@ def user_profile(user_id):
     if user is None:
         return "User not found.", 404
 
+
+    # --------------------------------------------------
+    # CURRENT LOGGED-IN USER
+    # --------------------------------------------------
+
+    logged_in_user_id = session.get(
+        "user_id"
+    )
+
+    current_user = None
+
+    if logged_in_user_id:
+
+        current_user = db.session.get(
+            User,
+            logged_in_user_id
+        )
+
+
+    # --------------------------------------------------
+    # UPDATE OWN PROFILE
+    # --------------------------------------------------
+
+    if request.method == "POST":
+
+        if current_user is None:
+
+            return redirect(
+                url_for("main.login")
+            )
+
+        if current_user.id != user.id:
+
+            return (
+                "You are not allowed to edit this profile.",
+                403
+            )
+
+        user.about = request.form.get(
+            "about"
+        )
+
+        db.session.commit()
+
+        return redirect(
+            url_for(
+                "main.user_profile",
+                user_id=user.id
+            )
+        )
+
+
+    # --------------------------------------------------
+    # USER CRAFTS
+    # --------------------------------------------------
+
     user_crafts = Craft.query.filter_by(
         user_id=user.id
     ).order_by(
         Craft.id.desc()
     ).all()
 
+
+    # --------------------------------------------------
+    # FOLLOW STATUS
+    # --------------------------------------------------
+
+    is_following = False
+
+    if (
+        current_user
+        and current_user.id != user.id
+    ):
+
+        is_following = (
+            current_user.followed_users
+            .filter(
+                User.id == user.id
+            )
+            .first()
+            is not None
+        )
+
+
+    # --------------------------------------------------
+    # PROFILE PAGE
+    # --------------------------------------------------
+
     return render_template(
         "user_profile.html",
         profile_user=user,
-        crafts=user_crafts
+        crafts=user_crafts,
+        current_user=current_user,
+        is_following=is_following
+    )
+
+@bp.route(
+    "/profile/<int:user_id>/follow",
+    methods=["POST"]
+)
+def follow_user(user_id):
+
+    logged_in_user_id = session.get(
+        "user_id"
+    )
+
+    if logged_in_user_id is None:
+        return redirect(
+            url_for("main.login")
+        )
+
+    current_user = db.session.get(
+        User,
+        logged_in_user_id
+    )
+
+    user_to_follow = db.session.get(
+        User,
+        user_id
+    )
+
+    if user_to_follow is None:
+        return "User not found.", 404
+
+    # User cannot follow themselves
+    if current_user.id == user_to_follow.id:
+        return redirect(
+            url_for(
+                "main.user_profile",
+                user_id=user_id
+            )
+        )
+
+    already_following = (
+        current_user.followed_users
+        .filter(
+            User.id == user_to_follow.id
+        )
+        .first()
+    )
+
+    if already_following is None:
+
+        current_user.followed_users.append(
+            user_to_follow
+        )
+
+        db.session.commit()
+
+    return redirect(
+        url_for(
+            "main.user_profile",
+            user_id=user_id
+        )
+    )
+
+
+@bp.route(
+    "/profile/<int:user_id>/unfollow",
+    methods=["POST"]
+)
+def unfollow_user(user_id):
+
+    logged_in_user_id = session.get(
+        "user_id"
+    )
+
+    if logged_in_user_id is None:
+        return redirect(
+            url_for("main.login")
+        )
+
+    current_user = db.session.get(
+        User,
+        logged_in_user_id
+    )
+
+    user_to_unfollow = db.session.get(
+        User,
+        user_id
+    )
+
+    if user_to_unfollow is None:
+        return "User not found.", 404
+
+    following = (
+        current_user.followed_users
+        .filter(
+            User.id == user_to_unfollow.id
+        )
+        .first()
+    )
+
+    if following is not None:
+
+        current_user.followed_users.remove(
+            user_to_unfollow
+        )
+
+        db.session.commit()
+
+    return redirect(
+        url_for(
+            "main.user_profile",
+            user_id=user_id
+        )
     )

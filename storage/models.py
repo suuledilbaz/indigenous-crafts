@@ -30,6 +30,21 @@ craft_tags = db.Table(
 # =========================================================
 # USER
 # =========================================================
+user_follow= db.Table(
+    "user_follow",
+    db.Column(
+        "follower_id",
+        db.Integer,
+        db.ForeignKey("user.id"),
+        primary_key=True
+    ),
+    db.Column(
+        "followed_id",
+        db.Integer,
+        db.ForeignKey("user.id"),
+        primary_key=True
+    )
+)
 
 class User(db.Model):
 
@@ -54,6 +69,26 @@ class User(db.Model):
         nullable=True
     )
 
+    followed_users = db.relationship(
+    "User",
+
+    secondary=user_follow,
+
+    primaryjoin=(
+        id == user_follow.c.follower_id
+    ),
+
+    secondaryjoin=(
+        id == user_follow.c.followed_id
+    ),
+
+    backref=db.backref(
+        "followers",
+        lazy="dynamic"
+    ),
+
+    lazy="dynamic"
+)
 
 # =========================================================
 # CRAFT

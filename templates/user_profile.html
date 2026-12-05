@@ -12,28 +12,130 @@ User Profile - Indigenous Crafts
     PROFILE HEADER
     ====================================================== -->
 
-    <div class="card shadow-sm border-0 mb-4">
+  <div class="card shadow-sm border-0 mb-4">
 
-        <div class="card-body">
+    <div class="card-body">
 
-            <h1 class="page-title mb-3">
-                User Profile
-            </h1>
+        <h1 class="page-title mb-3">
+            User Profile
+        </h1>
 
-            <p class="mb-1">
+        <p class="mb-3">
 
-                <strong>
-                    User:
-                </strong>
+            <strong>
+                User:
+            </strong>
 
-                {{ profile_user.email }}
+            {{ profile_user.email }}
 
-            </p>
+        </p>
 
-        </div>
+        {% if session.get("user_id")
+      and session.get("user_id") != profile_user.id %}
+
+    <div class="mb-3">
+
+        {% if is_following %}
+
+            <form
+                method="POST"
+                action="{{ url_for(
+                    'main.unfollow_user',
+                    user_id=profile_user.id
+                ) }}"
+            >
+
+                <button
+                    type="submit"
+                    class="btn btn-outline-secondary"
+                >
+                    Unfollow User
+                </button>
+
+            </form>
+
+        {% else %}
+
+            <form
+                method="POST"
+                action="{{ url_for(
+                    'main.follow_user',
+                    user_id=profile_user.id
+                ) }}"
+            >
+
+                <button
+                    type="submit"
+                    class="btn btn-dark"
+                >
+                    Follow User
+                </button>
+
+            </form>
+
+        {% endif %}
 
     </div>
 
+{% endif %}
+
+
+        <!-- ABOUT -->
+
+        <div class="mb-3">
+
+            <strong>
+                About
+            </strong>
+
+            {% if profile_user.about %}
+
+                <p class="mt-2">
+                    {{ profile_user.about }}
+                </p>
+
+            {% else %}
+
+                <p class="text-muted mt-2">
+                    No information added yet.
+                </p>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- EDIT OWN ABOUT -->
+
+        {% if session.get("user_id") == profile_user.id %}
+
+            <form method="POST">
+
+                <div class="mb-3">
+
+                    <textarea
+                        name="about"
+                        class="form-control"
+                        rows="3"
+                        placeholder="Tell others a little about yourself and your interest in indigenous crafts."
+                    >{{ profile_user.about or '' }}</textarea>
+
+                </div>
+
+                <button
+                    type="submit"
+                    class="btn btn-outline-dark"
+                >
+                    Save About
+                </button>
+
+            </form>
+
+        {% endif %}
+
+    </div>
+
+</div>
 
     <!-- =====================================================
     USER CRAFTS
