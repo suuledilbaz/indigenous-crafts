@@ -655,3 +655,227 @@ The application now supports browsing, searching, authentication, craft contribu
 The application is containerized with Docker, deployed on Render and backed by PostgreSQL.
 
 The next iteration will focus primarily on improving discovery functionality through advanced search, component-level search, similar crafts and additional user interaction features.
+
+# 24. Milestone Review
+
+## Project Status
+
+The project currently provides a working and deployed core flow for browsing, creating, viewing, and managing structured indigenous craft information.
+
+The following features are working:
+
+- User registration and login
+- Anonymous craft browsing
+- Basic craft-name search
+- Craft creation
+- Craft detail view
+- Contributor information
+- Tags and multiple measurements
+- Multiple craft components
+- Location search and map display
+- Controlled vocabulary with definitions
+- User-added vocabulary values for selected fields
+- Color hierarchy
+- REST API and Swagger documentation
+- PostgreSQL database
+- Docker-based environment
+- Render deployment
+- Automated pytest tests
+
+The main incomplete requirement-related features are Edit/Delete Own Craft, Similar Crafts, Follow Craft, User Profile, Follow User, Report Craft, and a complete multiple-image user interface.
+
+---
+
+## Changes Since Milestone 1
+
+Milestone 1 mainly focused on requirements, user stories, use cases, the initial database design, and the first Flask application structure.
+
+Since then, the project has been extended into a deployed application with:
+
+- Authentication and contributor tracking
+- Full craft creation and detail flows
+- Multiple craft components
+- Geographic location support
+- Controlled vocabulary
+- REST API
+- PostgreSQL
+- Docker
+- Production deployment
+- Automated tests
+
+The largest design changes were the introduction of controlled vocabulary and the CraftPart model.
+
+---
+
+## Requirements Addressed
+
+The current implementation addresses the main requirements for:
+
+- Anonymous browsing
+- Craft search
+- User registration and authentication
+- Authenticated craft contribution
+- Craft detail viewing
+- Craft metadata
+- Tags
+- Multiple measurements
+- Location information
+- Contributor information
+
+The original search requirement is currently implemented as case-insensitive craft-name search. The original wireframe requires craft search but does not prescribe advanced filtering.
+
+The measurement requirement is implemented using repeatable Name / Value / Unit entries, consistent with the original Create Craft design.
+
+The Craft Detail page contains the main information defined in the original design, including description, production method, story/background, cultural information, distinguished features, measurements, and contributor information.
+
+---
+
+## Requirements Deferred or Incomplete
+
+| Requirement | Status | Reason |
+|---|---|---|
+| Edit Own Craft | Deferred | Core create/view flow was prioritized first. |
+| Delete Own Craft | Incomplete | Proper owner-controlled deletion still needs to be completed. |
+| Similar Crafts | Deferred | Structured craft data is now available and can support this in the final period. |
+| Follow Craft | Deferred | Planned together with user interaction features. |
+| User Profile | Deferred | The User model exists, but the profile interface is not yet implemented. |
+| Follow User | Deferred | Depends on the user profile and relationship structure. |
+| Report Craft | Deferred | Planned for the final development period. |
+| Multiple Image UI | Partial | The data model supports images, but the current Create Craft interface uses one image URL. |
+
+Edit/Delete Own Craft is explicitly represented in the original requirements.
+
+Similar Crafts and Follow Craft are included in the Craft Detail requirements.
+
+User Profile, Follow User, and Followed Crafts are also part of the original design.
+
+---
+
+## Design Changes and Reasoning
+
+### Controlled Vocabulary
+
+During implementation, it became clear that unrestricted free text for recurring concepts such as materials, techniques, tools, patterns, and colors would create inconsistent data.
+
+Controlled vocabulary was introduced to make these values reusable and more suitable for future search and comparison.
+
+Selected vocabulary fields still allow users to add a new value when the required value is missing.
+
+### Craft Components
+
+The original craft-level structure was not sufficient for crafts containing several physical parts.
+
+The CraftPart model was therefore introduced so different parts can store their own material, technique, tool, color, and pattern.
+
+### Description and Story
+
+Description and Story were kept as separate fields.
+
+Description explains what the craft is, while Story / Background is intended to provide historical, personal, or real-life context.
+
+Feedback from the milestone presentation highlighted that Story examples should be more narrative and should not repeat the description. Since the field is already free text, this does not require a schema change.
+
+### Location
+
+Both human-readable location text and latitude/longitude coordinates are stored. This supports readable geographic information as well as map display.
+
+---
+
+## Test Coverage
+
+The current automated test suite contains eight pytest tests.
+
+Covered areas include:
+
+- Home page
+- Registration
+- Duplicate registration
+- Login
+- Incorrect password
+- Craft creation
+- Craft search
+- Craft detail not found
+
+Current result:
+
+`8 passed`
+
+The following areas are still mainly tested manually:
+
+- JavaScript interactions
+- Dynamic measurements
+- Dynamic craft components
+- Map interaction
+- Controlled vocabulary UI
+- Tooltip behavior
+- Deployment-specific behavior
+
+Additional tests will be added when the remaining requirement flows are implemented.
+
+---
+
+## Deployment Status
+
+The application is deployed on Render and uses PostgreSQL in production.
+
+**Deployment:**  
+https://indigenous-crafts-r5lv.onrender.com/
+
+The application is also Dockerized for local development.
+
+Known limitations are mainly related to the deferred requirements listed above. The core create, browse, search, detail, API, and deployment flows are functional.
+
+---
+
+## Reflection
+
+The implementation phase showed that the domain required more structure than initially expected.
+
+The most important lesson was that recurring craft concepts should not all remain unrestricted text fields. Controlled vocabulary became necessary for consistency and future discovery functionality.
+
+The second major lesson was that a craft may contain several components with different materials and techniques. This resulted in the CraftPart model.
+
+The project also showed that building a usable application involves more than implementing individual features. PostgreSQL configuration, Docker, deployment, environment variables, seed data, and production debugging became important parts of the development process.
+
+The milestone presentation also helped clarify the intended use of the Story field. A technically valid field is not sufficient by itself; the example content must also reflect the real domain meaning.
+
+---
+
+## Plan to the Final Milestone
+
+The remaining development period will prioritize requirements already present in the defined user stories and wireframes.
+
+Priority work includes:
+
+1. Edit and Delete Own Craft
+2. User Profile
+3. Follow Craft and Follow User
+4. Similar Crafts
+5. Report Craft
+6. Improvements to the existing Search function
+7. Image handling improvements
+8. Additional automated testing
+
+The focus will remain on completing existing requirements before introducing functionality that is outside the defined scope.
+
+---
+
+## AI Usage Summary
+
+AI was used as a development support tool during this milestone for:
+
+- Requirement clarification
+- Design discussion
+- Flask and SQLAlchemy guidance
+- Debugging
+- Database relationship review
+- Controlled vocabulary design
+- Frontend support
+- API support
+- Docker and deployment troubleshooting
+- Test review
+- Documentation improvement
+
+AI suggestions were reviewed and tested before being integrated into the project.
+
+Detailed AI usage is documented separately in `AI_USAGE.md`.
