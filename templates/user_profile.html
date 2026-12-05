@@ -249,6 +249,164 @@ User Profile - Indigenous Crafts
 
     {% endif %}
 
+  <!-- =====================================================
+    FOLLOWING
+    ====================================================== -->
+
+{% if current_user and current_user.id == profile_user.id %}
+
+    <hr class="my-5">
+
+    <h3 class="mb-4">
+        Following
+    </h3>
+
+    {% if followed_users %}
+
+        <div class="list-group mb-5">
+
+            {% for followed_user in followed_users %}
+
+                <a
+                    href="{{ url_for(
+                        'main.user_profile',
+                        user_id=followed_user.id
+                    ) }}"
+                    class="list-group-item list-group-item-action"
+                >
+                    {{ followed_user.email }}
+                </a>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <p class="text-muted">
+            You are not following any users yet.
+        </p>
+
+    {% endif %}
+
+
+        <!-- =====================================================
+        CRAFTS FROM FOLLOWED USERS
+        ====================================================== -->
+
+    <h3 class="mb-4">
+        Crafts from Followed Users
+    </h3>
+
+    {% if followed_user_crafts %}
+
+        <div class="row g-4">
+
+            {% for craft in followed_user_crafts %}
+
+                <div class="col-md-4">
+
+                    <div class="card craft-card shadow-sm h-100">
+
+                        {% if craft.images %}
+
+                            <img
+                                src="{{ craft.images[0].image_path }}"
+                                class="card-img-top"
+                                alt="{{ craft.name }}"
+                                style="height: 220px; object-fit: cover;"
+                            >
+
+                       {% else %}
+
+                                <div
+                                    class="d-flex align-items-center justify-content-center bg-light text-muted"
+                                    style="height: 220px;"
+                                >
+                                    No image available
+                                </div>
+
+                            {% endif %}
+
+
+                            <div class="card-body d-flex flex-column">
+
+                                <h5 class="card-title">
+                                    {{ craft.name }}
+                                </h5>
+
+                                <p class="card-text">
+
+                                    <strong>
+                                        Contributor:
+                                    </strong>
+
+                                    <a
+                                        href="{{ url_for(
+                                            'main.user_profile',
+                                            user_id=craft.user_id
+                                        ) }}"
+                                    >
+                                        {{ craft.contributor.email }}
+                                    </a>
+
+                                </p>
+
+
+                                {% if craft.craft_type %}
+
+                                    <p class="card-text">
+                                        <strong>Type:</strong>
+                                        {{ craft.craft_type }}
+                                    </p>
+
+                                {% endif %}
+
+
+                                {% if craft.location %}
+
+                                    <p class="card-text">
+                                        <strong>Location:</strong>
+                                        {{ craft.location }}
+                                    </p>
+
+                                {% endif %}
+
+
+                                <div class="mt-auto">
+
+                                    <a
+                                        href="{{ url_for(
+                                            'main.craft_detail',
+                                            craft_id=craft.id
+                                        ) }}"
+                                        class="btn btn-outline-dark"
+                                    >
+                                        View Details
+                                    </a>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <p class="text-muted">
+                No crafts from followed users yet.
+            </p>
+
+        {% endif %}
+
+    {% endif %}
+
 </div>
 
 {% endblock %}

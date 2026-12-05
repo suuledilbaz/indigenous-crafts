@@ -1278,6 +1278,76 @@ def user_profile(user_id):
         Craft.id.desc()
     ).all()
 
+    followed_users = []
+
+    followed_user_crafts = []
+
+    if current_user:
+
+        followed_users = (
+            current_user.followed_users
+            .order_by(User.email)
+            .all()
+      )
+
+        followed_user_ids = [
+            followed_user.id
+            for followed_user in followed_users
+        ]
+
+        if followed_user_ids:
+
+            followed_user_crafts = (
+            Craft.query
+            .filter(
+                Craft.user_id.in_(
+                    followed_user_ids
+                )
+            )
+            .order_by(
+                Craft.id.desc()
+            )
+            .all()
+        )
+
+            
+# --------------------------------------------------
+# FOLLOWED USERS AND THEIR CRAFTS
+# --------------------------------------------------
+
+    followed_users = []
+    followed_user_crafts = []
+
+    if (
+    current_user
+    and current_user.id == user.id
+):
+
+        followed_users = (
+        current_user.followed_users
+        .order_by(User.email)
+        .all()
+    )
+
+        followed_user_ids = [
+        followed_user.id
+        for followed_user in followed_users
+    ]
+
+        if followed_user_ids:
+
+            followed_user_crafts = (
+            Craft.query
+            .filter(
+                Craft.user_id.in_(
+                    followed_user_ids
+                )
+            )
+            .order_by(
+                Craft.id.desc()
+            )
+            .all()
+        )
 
     # --------------------------------------------------
     # FOLLOW STATUS
@@ -1309,7 +1379,9 @@ def user_profile(user_id):
         profile_user=user,
         crafts=user_crafts,
         current_user=current_user,
-        is_following=is_following
+        is_following=is_following,
+        followed_users=followed_users,
+        followed_user_crafts=followed_user_crafts
     )
 
 @bp.route(
