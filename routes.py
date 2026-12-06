@@ -227,9 +227,7 @@ def create_craft():
             "longitude"
         )
 
-        image_url = request.form.get(
-            "image_url"
-        )
+
 
 
         # =================================================
@@ -379,22 +377,6 @@ def create_craft():
 
         # ID needed for related objects
         db.session.flush()
-
-
-        # =================================================
-        # IMAGE
-        # =================================================
-
-        if image_url:
-
-            craft_image = CraftImage(
-                image_path=image_url,
-                craft_id=new_craft.id
-            )
-
-            db.session.add(
-                craft_image
-            )
 
 
         # =================================================
@@ -635,6 +617,11 @@ def create_craft():
         ).all()
     )
 @bp.route("/craft/<int:craft_id>/edit", methods=["GET", "POST"])
+
+@bp.route(
+    "/craft/<int:craft_id>/edit",
+    methods=["GET", "POST"]
+)
 def edit_craft(craft_id):
 
     # --------------------------------------------------
@@ -644,14 +631,18 @@ def edit_craft(craft_id):
     user_id = session.get("user_id")
 
     if user_id is None:
-        return redirect(url_for("main.login"))
+        return redirect(
+            url_for("main.login")
+        )
 
-    craft = db.session.get(Craft, craft_id)
+    craft = db.session.get(
+        Craft,
+        craft_id
+    )
 
     if craft is None:
         return "Craft not found.", 404
 
-    # Only the contributor can edit the craft
     if craft.user_id != user_id:
         return "You are not allowed to edit this craft.", 403
 
@@ -667,7 +658,9 @@ def edit_craft(craft_id):
 
         craft.culture = request.form.get("culture")
         craft.description = request.form.get("description")
-        craft.production_method = request.form.get("production_method")
+        craft.production_method = request.form.get(
+            "production_method"
+        )
         craft.story = request.form.get("story")
         craft.cultural_information = request.form.get(
             "cultural_information"
@@ -675,6 +668,11 @@ def edit_craft(craft_id):
         craft.distinguished_features = request.form.get(
             "distinguished_features"
         )
+
+
+        # =================================================
+        # LOCATION
+        # =================================================
 
         latitude = request.form.get("latitude")
         longitude = request.form.get("longitude")
@@ -696,11 +694,16 @@ def edit_craft(craft_id):
         # CRAFT TYPE
         # =================================================
 
-        craft_type = request.form.get("craft_type")
+        craft_type = request.form.get(
+            "craft_type"
+        )
 
         if craft_type == "__add_new__":
 
-            new_name = request.form.get("craft_type_new")
+            new_name = request.form.get(
+                "craft_type_new"
+            )
+
             new_definition = request.form.get(
                 "craft_type_definition"
             )
@@ -731,11 +734,16 @@ def edit_craft(craft_id):
         # MATERIAL
         # =================================================
 
-        material = request.form.get("material")
+        material = request.form.get(
+            "material"
+        )
 
         if material == "__add_new__":
 
-            new_name = request.form.get("material_new")
+            new_name = request.form.get(
+                "material_new"
+            )
+
             new_definition = request.form.get(
                 "material_definition"
             )
@@ -766,11 +774,16 @@ def edit_craft(craft_id):
         # PATTERN
         # =================================================
 
-        pattern = request.form.get("pattern")
+        pattern = request.form.get(
+            "pattern"
+        )
 
         if pattern == "__add_new__":
 
-            new_name = request.form.get("pattern_new")
+            new_name = request.form.get(
+                "pattern_new"
+            )
+
             new_definition = request.form.get(
                 "pattern_definition"
             )
@@ -801,7 +814,10 @@ def edit_craft(craft_id):
         # TAGS
         # =================================================
 
-        tags_input = request.form.get("tags", "")
+        tags_input = request.form.get(
+            "tags",
+            ""
+        )
 
         craft.tags.clear()
 
@@ -819,11 +835,17 @@ def edit_craft(craft_id):
 
             if tag is None:
 
-                tag = Tag(name=tag_name)
+                tag = Tag(
+                    name=tag_name
+                )
 
-                db.session.add(tag)
+                db.session.add(
+                    tag
+                )
 
-            craft.tags.append(tag)
+            craft.tags.append(
+                tag
+            )
 
 
         # =================================================
@@ -862,37 +884,47 @@ def edit_craft(craft_id):
             db.session.add(
                 Measurement(
                     name=measurement_name.strip(),
+
                     value=float(
                         measurement_values[index]
                     ),
+
                     unit=(
                         measurement_units[index]
-                        if index < len(measurement_units)
+                        if index < len(
+                            measurement_units
+                        )
                         else "cm"
                     ),
+
                     craft_id=craft.id
                 )
             )
 
 
         # =================================================
-        # CURRENT SINGLE IMAGE
-        # Multiple image support will be added separately.
+        # IMAGES
         # =================================================
 
-        image_url = request.form.get("image_url")
+        image_urls = request.form.getlist(
+            "image_url"
+        )
 
-        if craft.images:
+        for existing_image in list(
+            craft.images
+        ):
 
-            if image_url:
-                craft.images[0].image_path = image_url
+            db.session.delete(
+                existing_image
+            )
 
-            else:
-                db.session.delete(
-                    craft.images[0]
-                )
 
-        elif image_url:
+        for image_url in image_urls:
+
+            image_url = image_url.strip()
+
+            if not image_url:
+                continue
 
             db.session.add(
                 CraftImage(
@@ -949,8 +981,6 @@ def edit_craft(craft_id):
             Color.name
         ).all()
     )
-
-
 # =========================================================
 # CRAFT LIST / BROWSE CRAFTS
 # =========================================================

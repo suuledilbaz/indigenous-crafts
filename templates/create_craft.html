@@ -185,15 +185,19 @@ Create Craft - Indigenous Crafts
         </div>
 
 
-        <!-- =====================================================
-        IMAGE
-        ====================================================== -->
+  <!-- =====================================================
+IMAGES
+====================================================== -->
 
-        <div class="mb-3">
+<div class="mb-3">
 
-            <label class="form-label">
-                Image URL
-            </label>
+    <label class="form-label">
+        Images
+    </label>
+
+    <div id="image-container">
+
+        <div class="input-group mb-2">
 
             <input
                 type="url"
@@ -204,6 +208,21 @@ Create Craft - Indigenous Crafts
 
         </div>
 
+    </div>
+
+    <button
+        type="button"
+        id="add-image-btn"
+        class="btn btn-outline-dark btn-sm"
+    >
+        + Add Image
+    </button>
+
+    <small class="text-muted d-block mt-2">
+        Add one or more image URLs.
+    </small>
+
+</div>
 
         <!-- =====================================================
         DESCRIPTION
@@ -1210,6 +1229,74 @@ setupAddNewSelect(
 setupAddNewSelect(
     "pattern",
     "pattern_new_container"
+);
+
+// =====================================================
+// MULTIPLE IMAGES
+// =====================================================
+
+const imageContainer =
+    document.getElementById(
+        "image-container"
+    );
+
+const addImageButton =
+    document.getElementById(
+        "add-image-btn"
+    );
+
+
+addImageButton.addEventListener(
+    "click",
+    function() {
+
+        const imageRow =
+            document.createElement(
+                "div"
+            );
+
+        imageRow.className =
+            "input-group mb-2";
+
+
+        imageRow.innerHTML = `
+
+            <input
+                type="url"
+                name="image_url"
+                class="form-control"
+                placeholder="https://..."
+            >
+
+            <button
+                type="button"
+                class="btn btn-outline-danger remove-image"
+            >
+                Remove
+            </button>
+
+        `;
+
+
+        imageRow
+            .querySelector(
+                ".remove-image"
+            )
+            .addEventListener(
+                "click",
+                function() {
+
+                    imageRow.remove();
+
+                }
+            );
+
+
+        imageContainer.appendChild(
+            imageRow
+        );
+
+    }
 );
 
 </script>

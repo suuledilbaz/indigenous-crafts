@@ -222,27 +222,73 @@ Edit Craft - Indigenous Crafts
         </div>
 
 
-        <!-- =====================================================
-        IMAGE
-        ====================================================== -->
+ <!-- =====================================================
+IMAGES
+====================================================== -->
 
-        <div class="mb-3">
+<div class="mb-3">
 
-            <label class="form-label">
-                Image URL
-            </label>
+    <label class="form-label">
+        Images
+    </label>
 
-            <input
-                type="url"
-                name="image_url"
-                class="form-control"
-                value="{% if craft.images %}{{ craft.images[0].image_path }}{% endif %}"
-                placeholder="https://..."
-            >
+    <div id="image-container">
 
-        </div>
+        {% for image in craft.images %}
+
+            <div class="input-group mb-2">
+
+                <input
+                    type="url"
+                    name="image_url"
+                    class="form-control"
+                    value="{{ image.image_path }}"
+                    placeholder="https://..."
+                >
+
+                <button
+                    type="button"
+                    class="btn btn-outline-danger remove-image"
+                >
+                    Remove
+                </button>
+
+            </div>
+
+        {% endfor %}
 
 
+        {% if not craft.images %}
+
+            <div class="input-group mb-2">
+
+                <input
+                    type="url"
+                    name="image_url"
+                    class="form-control"
+                    placeholder="https://..."
+                >
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <button
+        type="button"
+        id="add-image-btn"
+        class="btn btn-outline-dark btn-sm"
+    >
+        + Add Image
+    </button>
+
+    <small class="text-muted d-block mt-2">
+        Add one or more image URLs.
+    </small>
+
+</div>
         <!-- =====================================================
         DESCRIPTION
         ====================================================== -->
@@ -1163,6 +1209,98 @@ LEAFLET
         "pattern",
         "pattern_new_container"
     );
+
+// =====================================================
+// MULTIPLE IMAGES
+// =====================================================
+
+const imageContainer =
+    document.getElementById(
+        "image-container"
+    );
+
+const addImageButton =
+    document.getElementById(
+        "add-image-btn"
+    );
+
+
+document
+    .querySelectorAll(
+        ".remove-image"
+    )
+    .forEach(
+        function(button) {
+
+            button.addEventListener(
+                "click",
+                function() {
+
+                    button
+                        .closest(
+                            ".input-group"
+                        )
+                        .remove();
+
+                }
+            );
+
+        }
+    );
+
+
+addImageButton.addEventListener(
+    "click",
+    function() {
+
+        const imageRow =
+            document.createElement(
+                "div"
+            );
+
+        imageRow.className =
+            "input-group mb-2";
+
+
+        imageRow.innerHTML = `
+
+            <input
+                type="url"
+                name="image_url"
+                class="form-control"
+                placeholder="https://..."
+            >
+
+            <button
+                type="button"
+                class="btn btn-outline-danger remove-image"
+            >
+                Remove
+            </button>
+
+        `;
+
+
+        imageRow
+            .querySelector(
+                ".remove-image"
+            )
+            .addEventListener(
+                "click",
+                function() {
+
+                    imageRow.remove();
+
+                }
+            );
+
+
+        imageContainer.appendChild(
+            imageRow
+        );
+
+    }
+);
 
 </script>
 

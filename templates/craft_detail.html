@@ -86,24 +86,42 @@
 
         </div>
 
+<!-- ================================================= -->
+<!-- IMAGES -->
+<!-- ================================================= -->
 
-        <!-- ================================================= -->
-        <!-- IMAGE -->
-        <!-- ================================================= -->
+{% if craft.images %}
 
-        {% if craft.images %}
+    <div class="craft-section">
 
-            <div class="craft-section">
+        <div class="row g-3">
 
-                <img
-                    src="{{ craft.images[0].image_path }}"
-                    alt="{{ craft.name }}"
-                    class="craft-hero-image"
+            {% for image in craft.images %}
+
+                <div
+                    class="{% if loop.first %}col-12{% else %}col-md-6{% endif %}"
                 >
 
-            </div>
+                    <img
+                        src="{{ image.image_path }}"
+                        alt="{{ craft.name }}"
+                        class="img-fluid rounded"
+                        style="
+                            width: 100%;
+                            height: {% if loop.first %}450px{% else %}250px{% endif %};
+                            object-fit: cover;
+                        "
+                    >
 
-        {% endif %}
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+{% endif %}
 
 
         <!-- ================================================= -->
@@ -515,7 +533,7 @@
 
                 {% endif %}
 
-                {% if session.get("user_id") %}
+{% if session.get("user_id") %}
 
     <div class="mb-3">
 
@@ -554,7 +572,6 @@
                 >
                     Follow Craft
                 </button>
-
             </form>
 
         {% endif %}
