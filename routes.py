@@ -1225,6 +1225,49 @@ def craft_detail(craft_id):
                 is not None
             )
 
+# --------------------------------------------------
+# SIMILAR CRAFTS
+# --------------------------------------------------
+
+    craft_tag_ids = [
+    tag.id
+    for tag in craft.tags
+]
+
+    similar_query = (
+    Craft.query.filter(
+        Craft.id != craft.id
+    )
+)
+
+    if craft_tag_ids:
+
+        similar_query = (
+        similar_query
+        .filter(
+            db.or_(
+                Craft.craft_type == craft.craft_type,
+                Craft.tags.any(
+                    Tag.id.in_(
+                        craft_tag_ids
+                    )
+                )
+            )
+        )
+    )
+
+    else:
+
+        similar_query = similar_query.filter(
+            Craft.craft_type == craft.craft_type
+        )
+    
+    similar_crafts = (
+        similar_query
+        .order_by(Craft.id.desc())
+    .limit(3)
+    .all()
+)
 
     return render_template(
         "craft_detail.html",
@@ -1235,7 +1278,8 @@ def craft_detail(craft_id):
         tool_definitions=tool_definitions,
         pattern_definitions=pattern_definitions,
         color_definitions=color_definitions,
-        is_following_craft=is_following_craft
+        is_following_craft=is_following_craft,
+        similar_crafts=similar_crafts
     )
 
 @bp.route("/craft/<int:craft_id>/delete", methods=["POST"])
